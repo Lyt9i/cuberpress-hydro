@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { PDFDocument } from '@cantoo/pdf-lib';
 import { expect, type Page, test } from '@playwright/test';
 
 type XY = readonly [number, number];
@@ -207,7 +208,37 @@ test('Узкий экран, привязка без цены и сохране�
   await page.reload();
   await page.locator('.saved .picture').first().click();
   await page.locator('.open-bom').click();
-  await page.getByText('Спецификация', { exact: true }).click();
+  await page.getByRole('button', { name: 'Спецификация', exact: true }).click();
   await expect(page.locator('.bom-tools strong')).toContainText('Частичная сумма');
   await expect(page.getByText(/Расчёт неполный/)).toContainText('Без цены — 1');
+});
+
+test('Рамка, реквизиты, добавление листов и реальные форматы PDF', async ({ page }) => {
+  await page.locator('.hydro-templates button').first().click();
+  await page.mouse.dblclick(...(await toScreen(page, [300, 245])));
+  await page.getByLabel('Обозначение изделия', { exact: true }).fill('АБВГ.001');
+  await page.getByLabel('Разработал', { exact: true }).fill('Иванов');
+  await page.locator('dialog .main').click();
+  await expect(page.locator('.sheet')).toContainText('АБВГ.001 Г3');
+  await page.locator('.spec-tab').click();
+  await expect(page.locator('.pdf-page svg')).toHaveAttribute('viewBox', '0 0 210 297');
+  await expect(page.locator('.pdf-page')).toContainText('Иванов');
+  await expect(page.locator('.pdf-page')).toContainText('М6×40');
+  const file = await saved(page, () => page.locator('dialog .main').click());
+  const pdf = await PDFDocument.load(await readFile(file.path));
+  const formats = pdf.getPages().map((p) => [p.getWidth(), p.getHeight()].map((n) => Math.round((n * 25.4) / 72)));
+  expect(formats).toEqual([
+    [420, 297],
+    [210, 297],
+  ]);
+  await page.locator('.tab-add').click();
+  await page.locator('.spec-tab').click();
+  await expect(page.getByLabel('Лист документа')).toHaveValue('2');
+  await page.getByLabel('Перечень элементов · А4').check();
+  await page.getByLabel('Следующий лист').click();
+  await expect(page.locator('.pdf-page')).toContainText('АБВГ.001 ПГ3');
+  await page.keyboard.press('Escape');
+  const c = await saveCircuit(page);
+  expect(c.moreSheets).toHaveLength(1);
+  expect(c.stamp.rows[0].cells[0].value).toBe('АБВГ.001');
 });

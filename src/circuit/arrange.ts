@@ -1,5 +1,6 @@
 import type { Draft } from 'immer';
 import { type Box, boxesTouch, boxOf, GRID_MM, joinBoxes, moveBox, type Point, snap } from '../geometry.ts';
+import { isEskd } from '../hydro/frame.ts';
 import { linePoints, moveItems, newId } from './edit.ts';
 import { partBox } from './parts.ts';
 import { MARGIN_MM, onSheet, type PlacedSheet, stampBox } from './sheet.ts';
@@ -112,10 +113,17 @@ export const freeShift = (circuit: Circuit, sheet: PlacedSheet, piece: Circuit):
   if (!own) return { x: sheet.x, y: 0 };
   const there = taken(onSheet(circuit, sheet.id));
   if (circuit.stamp.visible) there.push(stampBox(circuit, sheet));
+  const gost = circuit.stamp.visible && isEskd(circuit.stamp);
+  if (gost)
+    there.push(
+      sheet.widthMm < sheet.heightMm && sheet.format !== 'A4'
+        ? { x0: sheet.x + sheet.widthMm - 19, x1: sheet.x + sheet.widthMm - 5, y0: 5, y1: 75 }
+        : { x0: sheet.x + 20, x1: sheet.x + 90, y0: 5, y1: 19 },
+    );
   const isFree = (by: Point): boolean => {
     const b = moveBox(own, by);
     const isInside =
-      b.x0 >= sheet.x + MARGIN_MM &&
+      b.x0 >= sheet.x + (gost ? 20 : MARGIN_MM) &&
       b.y0 >= MARGIN_MM &&
       b.x1 <= sheet.x + sheet.widthMm - MARGIN_MM &&
       b.y1 <= sheet.heightMm - MARGIN_MM;

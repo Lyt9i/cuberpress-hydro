@@ -1,10 +1,11 @@
 import { isLandscape, resizeSheet, sheetOf, sheetOfId } from '../../circuit/sheet.ts';
 import { SHEET_FORMATS, type SheetFormat } from '../../circuit/types.ts';
+import { isEskd } from '../../hydro/frame.ts';
 import { Choice } from '../common/Choice.tsx';
 import { Icon } from '../common/Icon.tsx';
 import { NumberInput } from '../common/NumberInput.tsx';
 import { zoomBy } from '../sheet/view.ts';
-import { change, goTo, REAL_SCALE, requestFit, useEditor } from '../state/editor.ts';
+import { change, goTo, REAL_SCALE, requestFit, setDialog, useEditor } from '../state/editor.ts';
 import { useRun } from '../state/run.ts';
 import { useT } from '../state/text.ts';
 import { SheetTabs } from './SheetTabs.tsx';
@@ -30,6 +31,18 @@ export const BottomBar = () => {
   return (
     <div className="bottom">
       <SheetTabs />
+      {!running && circuit.domain === 'hydraulic' && (
+        <button
+          type="button"
+          className="spec-tab"
+          title="Спецификация · предпросмотр листа"
+          aria-label="Лист спецификации"
+          onClick={() => setDialog('specPreview')}
+        >
+          <Icon name="list" size={16} />
+          <span>Спецификация</span>
+        </button>
+      )}
       {editing && !running && (
         <>
           <div className="chooser">
@@ -39,7 +52,16 @@ export const BottomBar = () => {
               options={SHEET_FORMATS.map((f) => ({ value: f, label: size(f) }))}
               onChange={(format) => {
                 change((s) => {
-                  resizeSheet(s, sheet.id, sheetOf(format, landscape, sheet.widthMm, sheet.heightMm));
+                  resizeSheet(
+                    s,
+                    sheet.id,
+                    sheetOf(
+                      format,
+                      landscape && !(format === 'A4' && isEskd(circuit.stamp)),
+                      sheet.widthMm,
+                      sheet.heightMm,
+                    ),
+                  );
                 });
                 requestFit();
               }}
@@ -65,6 +87,7 @@ export const BottomBar = () => {
           ) : (
             <button
               type="button"
+              disabled={isEskd(circuit.stamp) && sheet.format === 'A4' && !landscape}
               onClick={() => {
                 change((s) => {
                   resizeSheet(s, sheet.id, sheetOf(sheet.format, !landscape));

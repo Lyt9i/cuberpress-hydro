@@ -1,0 +1,127 @@
+.eskd-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+.eskd-fields label {
+  font-size: 13px;
+  font-weight: 550;
+  display: grid;
+  gap: 4px;
+}
+.eskd-fields input,
+.print-controls select {
+  min-height: 36px;
+  border-radius: 6px;
+  border: 1px solid #afbdc9;
+  padding: 5px 10px;
+  background: white;
+  font-size: 14px;
+}
+.bottom .spec-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  background: var(--tint);
+  padding-inline: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.print-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.print-controls,
+.print-caption {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.print-controls select {
+  flex: 1;
+}
+.print-controls .plain {
+  padding: 0 12px;
+  min-height: 36px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.print-caption {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--faint);
+}
+.print-preview .pdf-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  min-height: 325px;
+  background: #e4ebf2;
+  flex: 1;
+  max-height: 62dvh;
+  border-radius: 8px;
+}
+.print-preview .pdf-page svg {
+  width: auto;
+  height: auto;
+  max-height: calc(62dvh - 40px);
+  max-width: 100%;
+  background: #fff;
+  flex: none;
+  box-shadow: 0 1px 5px #1a304132;
+}
+.print-preview .pdf-page.expanded {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.print-preview .pdf-page.expanded svg {
+  max-width: none;
+  max-height: none;
+  width: 185%;
+}
+.pdf .pdf-side {
+  gap: 10px;
+}
+.pdf-side .check.big {
+  min-height: auto;
+}
+.pdf-side .check.big small {
+  font-size: 13px;
+}
+@container sheet (max-width: 840px) {
+  .bottom .spec-tab span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .print-preview .pdf-page {
+    min-height: 0;
+    max-height: 44dvh;
+    padding: 8px;
+  }
+  .print-preview .pdf-page svg {
+    max-height: calc(44dvh - 20px);
+  }
+  .print-controls .plain {
+    padding: 0 6px;
+  }
+  .print-controls select {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .print-caption {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .bottom .spec-tab {
+    padding: 0 6px;
+  }
+  .eskd-fields {
+    gap: 7px;
+  }
+}

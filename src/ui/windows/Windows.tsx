@@ -26,6 +26,7 @@ export const Windows = () => {
       return <HotkeysWindow />;
     case 'stamp':
       return <StampWindow />;
+    case 'specPreview':
     case 'pdf':
       return <PdfWindow />;
     case 'part':

@@ -10,7 +10,7 @@ import { SizeInput } from '../common/SizeInput.tsx';
 import { useT } from '../state/text.ts';
 import { restyle } from '../state/texts.ts';
 
-const FONT_NAMES: Readonly<Record<TextFont, MessageKey>> = {
+const FONT_NAMES: Readonly<Record<Exclude<TextFont, 'gost'>, MessageKey>> = {
   onest: 'fontOnest',
   condensed: 'fontCondensed',
   serif: 'fontSerif',
@@ -54,7 +54,11 @@ export const TextPanel = ({ figure, russian }: { readonly figure: Figure; readon
           <Choice<TextFont>
             label={t('textFont')}
             value={style.font ?? 'onest'}
-            options={TEXT_FONTS.map((f) => ({ value: f, label: t(FONT_NAMES[f]), family: FONT_FAMILIES[f] }))}
+            options={TEXT_FONTS.map((f) => ({
+              value: f,
+              label: f === 'gost' ? 'OpenGost B' : t(FONT_NAMES[f]),
+              family: FONT_FAMILIES[f],
+            }))}
             onChange={(font) => set({ font })}
           />
         </div>

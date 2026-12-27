@@ -4,6 +4,7 @@ import { frameItems } from '../../circuit/draw.ts';
 import { sheetOf } from '../../circuit/sheet.ts';
 import { SHEET_FORMATS, type SheetFormat } from '../../circuit/types.ts';
 import { Brand } from '../../hydro/Brand.tsx';
+import { ESKD, eskdLabel } from '../../hydro/frame.ts';
 import { Choice } from '../common/Choice.tsx';
 import { Items } from '../common/Items.tsx';
 
@@ -26,7 +27,15 @@ export const CircuitSetup = () => {
   const [project, setProject] = useState<Project>(() => projectOf(open, currentSheet(), usePrefs.getState().project));
   const [name, setName] = useState(open.name);
   const [keep, setKeep] = useState(true);
-  const edit = (values: Partial<Project>): void => setProject((p) => ({ ...p, ...values }));
+  const edit = (values: Partial<Project>): void =>
+    setProject((p) => {
+      const next = { ...p, ...values };
+      if (next.stamp === ESKD && next.format === 'A4' && next.landscape) {
+        if (values.stamp) next.format = 'A3';
+        else next.landscape = false;
+      }
+      return next;
+    });
 
   const circuit = useMemo(
     () => circuitOf(domain, name, project, templates, lang),
@@ -41,7 +50,14 @@ export const CircuitSetup = () => {
   };
 
   const finish = (): void => {
-    if (keep) setPrefs({ project });
+    if (keep) {
+      const texts = { ...project.texts };
+      if (project.stamp === ESKD) {
+        for (const id of ['code', 'revision', 'designed', 'reviewed', 'technicalDate', 'controlDate', 'approvedDate'])
+          delete texts[id];
+      }
+      setPrefs({ project: { ...project, texts } });
+    }
     applyProject(circuit);
     goTo('editor');
   };
@@ -111,6 +127,7 @@ export const CircuitSetup = () => {
                     <button
                       key={String(landscape)}
                       type="button"
+                      disabled={project.stamp === ESKD && project.format === 'A4' && landscape}
                       aria-pressed={project.landscape === landscape}
                       onClick={() => edit({ landscape })}
                     >
@@ -148,6 +165,7 @@ export const CircuitSetup = () => {
                 label={t('template')}
                 value={project.stamp}
                 options={[
+                  { value: ESKD, label: eskdLabel },
                   { value: 'school', label: t('templateSchool') },
                   { value: SHORT, label: t('templateShort') },
                   { value: OWN, label: t('ownStamp') },
@@ -157,7 +175,7 @@ export const CircuitSetup = () => {
                 onChange={(s) => edit({ stamp: s })}
               />
             </div>
-            {stamp.visible && (
+            {stamp.visible && project.stamp !== ESKD && (
               <div className="field">
                 {t('stampLang')}
                 <StampLangChoice value={project.stampLang} onChange={(stampLang) => edit({ stampLang })} />
@@ -176,6 +194,12 @@ export const CircuitSetup = () => {
                 </label>
               ))}
           </div>
+          {project.stamp === ESKD && (
+            <p className="faint">
+              Укажите базовое обозначение без кода схемы. Для ЕСКД используйте книжный A4 или формат A3–A0. Номера
+              листов рассчитываются отдельно для каждого документа.
+            </p>
+          )}
           {project.stamp === OWN && (
             <>
               <StampTable

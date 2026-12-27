@@ -1,6 +1,7 @@
 import type { Draft } from 'immer';
 import type { Domain } from '../catalog/types.ts';
 import type { Box } from '../geometry.ts';
+import { fitsFrame, isEskd } from '../hydro/frame.ts';
 import type { Lang } from '../i18n/lang.ts';
 import { STAMP_LABELS, type StampLabelId, titleOf } from './defaults.ts';
 import { partBox } from './parts.ts';
@@ -150,6 +151,12 @@ export const resizeSheet = (d: Draft<Circuit>, id: string, size: Sheet): void =>
   else d.sheet = size;
 };
 
+/** Expand old landscape A4 drawings without moving or cropping their contents. */
+export function prepareEskdSheets(d: Draft<Circuit>) {
+  for (const sheet of sheetsOf(d))
+    if (sheet.format === 'A4' && isLandscape(sheet)) resizeSheet(d, sheet.id, sheetOf('A3', true));
+}
+
 /** Removes a sheet with everything on it. When it is the first one, the second takes its place */
 export const removeSheet = (d: Draft<Circuit>, id: string): void => {
   const [next, ...rest] = d.moreSheets ?? [];
@@ -201,6 +208,11 @@ export const stampText = (
 };
 
 export const stampBox = (circuit: Circuit, sheet: PlacedSheet = firstSheet(circuit)): Box => {
+  if (isEskd(circuit.stamp) && fitsFrame(sheet)) {
+    const x1 = sheet.x + sheet.widthMm - 5,
+      y1 = sheet.heightMm - 5;
+    return { x1, y1, x0: x1 - 185, y0: y1 - (sheet.number === 1 ? 55 : 15) };
+  }
   const x1 = sheet.x + sheet.widthMm - MARGIN_MM;
   const y1 = sheet.heightMm - MARGIN_MM;
   const width = Math.min(STAMP_WIDTH_MM, sheet.widthMm - 2 * MARGIN_MM);

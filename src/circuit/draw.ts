@@ -1,5 +1,6 @@
 import { findPart } from '../catalog/index.ts';
 import { type Point, transformBox, UNIT_MM } from '../geometry.ts';
+import { fitsFrame, frame, isEskd } from '../hydro/frame.ts';
 import type { Lang } from '../i18n/lang.ts';
 import { stampLabel } from './defaults.ts';
 import { linePoints } from './edit.ts';
@@ -63,6 +64,10 @@ export const frameItems = (
   lang: Lang,
   sheet: PlacedSheet = firstSheet(circuit),
 ): DrawItem[] => {
+  if (isEskd(circuit.stamp)) {
+    if (!fitsFrame(sheet)) return [];
+    return frame(circuit, sheet, sheet.number, (circuit.moreSheets?.length ?? 0) + 1, 'drawing', sheet.x);
+  }
   const { x: left, widthMm: w, heightMm: h } = sheet;
   const m = MARGIN_MM;
   const out: DrawItem[] = [

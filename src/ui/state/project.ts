@@ -1,6 +1,15 @@
 import { STAMP_LABELS } from '../../circuit/defaults.ts';
-import { emptyCircuit, isLandscape, resizeSheet, schoolStamp, sheetOf, shortStamp } from '../../circuit/sheet.ts';
+import {
+  emptyCircuit,
+  isLandscape,
+  prepareEskdSheets,
+  resizeSheet,
+  schoolStamp,
+  sheetOf,
+  shortStamp,
+} from '../../circuit/sheet.ts';
 import type { Circuit, Domain, Sheet, StampRow } from '../../circuit/types.ts';
+import { ESKD, eskdStamp, isEskd } from '../../hydro/frame.ts';
 import type { Lang } from '../../i18n/index.ts';
 import { change, currentSheet, openCircuit, requestFit } from './editor.ts';
 import { type Prefs, usePrefs } from './prefs.ts';
@@ -18,11 +27,13 @@ export const SAVED = '=';
 const ownRows = (p: Project, lang: Lang): readonly StampRow[] => (p.own.length > 0 ? p.own : schoolStamp(lang).rows);
 
 const rowsFor = (p: Project, templates: Prefs['templates'], lang: Lang): readonly StampRow[] =>
-  p.stamp === OWN
-    ? ownRows(p, lang)
-    : p.stamp === SHORT
-      ? shortStamp(lang).rows
-      : (templates.find((m) => SAVED + m.name === p.stamp)?.rows ?? schoolStamp(lang).rows);
+  p.stamp === ESKD
+    ? eskdStamp().rows
+    : p.stamp === OWN
+      ? ownRows(p, lang)
+      : p.stamp === SHORT
+        ? shortStamp(lang).rows
+        : (templates.find((m) => SAVED + m.name === p.stamp)?.rows ?? schoolStamp(lang).rows);
 
 /** The circuit these settings make */
 export const circuitOf = (
@@ -35,7 +46,7 @@ export const circuitOf = (
   const empty = emptyCircuit(domain, name.trim(), lang);
   return {
     ...empty,
-    sheet: sheetOf(p.format, p.landscape, p.widthMm, p.heightMm),
+    sheet: sheetOf(p.format, p.landscape && !(p.stamp === ESKD && p.format === 'A4'), p.widthMm, p.heightMm),
     settings: {
       pressureBar: domain === 'electric' ? empty.settings.pressureBar : p.pressure[domain],
       voltageV: p.voltageV,
@@ -84,12 +95,14 @@ export const projectOf = ({ domain, settings, stamp }: Circuit, sheet: Sheet, kn
   stampLang: stamp.lang ?? 'auto',
   stamp: !stamp.visible
     ? NO_STAMP
-    : isLike(stamp.rows, schoolStamp('en').rows)
-      ? 'school'
-      : isLike(stamp.rows, shortStamp('en').rows)
-        ? SHORT
-        : OWN,
-  own: structuredClone(stamp.rows) as Project['own'],
+    : isEskd(stamp)
+      ? ESKD
+      : isLike(stamp.rows, schoolStamp('en').rows)
+        ? 'school'
+        : isLike(stamp.rows, shortStamp('en').rows)
+          ? SHORT
+          : OWN,
+  own: isEskd(stamp) ? [] : (structuredClone(stamp.rows) as Project['own']),
   texts: Object.fromEntries(stamp.rows.flatMap((r) => r.cells.filter((c) => !c.auto).map((c) => [c.id, c.value]))),
 });
 
@@ -105,6 +118,7 @@ export const applyProject = (made: Circuit): void => {
   change((d) => {
     d.name = made.name;
     resizeSheet(d, id, made.sheet);
+    if (made.stamp.visible && isEskd(made.stamp)) prepareEskdSheets(d);
     d.settings = { ...made.settings };
     // a hidden title block keeps what is written in it
     if (made.stamp.visible) d.stamp = structuredClone(made.stamp) as typeof d.stamp;

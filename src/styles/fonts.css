@@ -39,3 +39,8 @@
   font-weight: 700;
   src: url("../assets/fonts/hand-700.ttf");
 }
+@font-face {
+  font-family: OpenGost;
+  font-weight: 400 700;
+  src: url("../assets/fonts/OpenGostTypeB-Regular.ttf");
+}

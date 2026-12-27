@@ -10,7 +10,6 @@ import {
 } from '@cantoo/pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import { CHOICES } from '../catalog/choices.ts';
-import { isWireMark } from '../catalog/links.ts';
 import type { FieldId } from '../catalog/types.ts';
 import { titleOf } from '../circuit/defaults.ts';
 import { type DiagramDrawing, NAMES_MM } from '../circuit/diagram.ts';
@@ -21,7 +20,7 @@ import { sheetsOf } from '../circuit/sheet.ts';
 import { partTitle } from '../circuit/title.ts';
 import type { Circuit, TextFont } from '../circuit/types.ts';
 import { fromBar, type PressureUnit, pressureName } from '../circuit/units.ts';
-import { primary, specification } from '../hydro/products.ts';
+import { documentPages } from '../hydro/documents.ts';
 import { type Lang, translate } from '../i18n/index.ts';
 import { FONT_FILES, fontsOf } from './fonts.ts';
 import { EXTENSION, fileName, type ReadResult, readText, writeCircuit } from './pstn.ts';
@@ -30,6 +29,7 @@ export interface PdfOptions {
   readonly frame: boolean;
   readonly settings: boolean;
   readonly partsList: boolean;
+  readonly spec?: boolean;
   readonly diagram: boolean;
   readonly embed: boolean;
 }
@@ -155,49 +155,6 @@ export const settingsTable = (circuit: Circuit, lang: Lang, unit: PressureUnit =
     ]),
 });
 
-export const partsTable = (circuit: Circuit, lang: Lang): Table => {
-  const byTitle = new Map<string, { title: string; names: string[] }>();
-  for (const p of circuit.parts) {
-    if (isWireMark(p.type)) continue;
-    const title = [partTitle(p, lang), p.manufacturer || primary(p)?.maker, p.article || primary(p)?.model]
-      .filter(Boolean)
-      .join(' · ');
-    const key = JSON.stringify([
-      p.type,
-      p.fields,
-      p.valve,
-      p.manufacturer || primary(p)?.maker,
-      p.article || primary(p)?.model,
-    ]);
-    const entry = byTitle.get(key) ?? { title, names: [] };
-    entry.names.push(p.name);
-    byTitle.set(key, entry);
-  }
-  return {
-    title: translate(lang, 'pdfList'),
-    head: [translate(lang, 'name'), translate(lang, 'part'), translate(lang, 'quantity')],
-    rows: [...byTitle.values()]
-      .map(({ title, names }) => [
-        [...new Set(names.filter(Boolean))].toSorted((a, b) => a.localeCompare(b, lang, { numeric: true })).join(', '),
-        title,
-        String(names.length),
-      ])
-      .toSorted((a, b) => (a[0] || '\uffff').localeCompare(b[0] || '\uffff', lang, { numeric: true })),
-  };
-};
-
-export function procurementTable(circuit: Circuit): Table {
-  const { list, demo, unassigned } = specification(circuit.parts);
-  return {
-    title: ['Спецификация', demo ? 'демо' : '', unassigned.length ? 'неполная' : ''].filter(Boolean).join(' · '),
-    head: ['Поз.', 'Изделие', 'Кол-во, шт.'],
-    rows: list.map(({ positions, item, count }) => [
-      positions.map((p) => p.name || partTitle(p, 'ru')).join(', '),
-      [item.name, item.model, item.maker, item.demo ? '(демо)' : ''].filter(Boolean).join(' · '),
-      String(count),
-    ]),
-  };
-}
 const wrap = (value: string, font: PDFFont, size: number, width: number): string[] => {
   const rows: string[] = [];
   let row = '';
@@ -270,13 +227,12 @@ export const writePdf = async (circuit: Circuit, input: PdfInput): Promise<Uint8
   // whole files: they already hold only the letters of the three languages
   const embed = async (font: TextFont): Promise<Fonts> => {
     const [regular, bold] = await Promise.all(FONT_FILES[font].map(load));
-    return {
-      regular: await doc.embedFont(regular as ArrayBuffer),
-      bold: await doc.embedFont(bold as ArrayBuffer),
-    };
+    const normal = await doc.embedFont(regular as ArrayBuffer);
+    return { regular: normal, bold: font === 'gost' ? normal : await doc.embedFont(bold as ArrayBuffer) };
   };
   const fonts: AllFonts = { onest: await embed('onest') };
   for (const font of fontsOf(circuit)) fonts[font] ??= await embed(font);
+  if (input.spec || input.partsList) fonts.gost ??= await embed('gost');
   doc.setTitle(titleOf(circuit, input.lang));
   doc.setCreator('Cuberpress Hydro');
   doc.setProducer('Cuberpress Hydro / PistonPad');
@@ -297,6 +253,10 @@ export const writePdf = async (circuit: Circuit, input: PdfInput): Promise<Uint8
     for (const item of drawCircuit(circuit, options, sheet))
       await drawItem(doc, page, input.colour ? item : blackAndWhite(item), fonts, sheet.x);
   }
+  for (const form of documentPages(circuit, !!input.spec, input.partsList)) {
+    const page = doc.addPage([210 * PT, 297 * PT]);
+    for (const item of form.items) await drawItem(doc, page, item, fonts, 0);
+  }
   if (input.diagram && input.drawing) {
     const [w, h, margin] = [297, 210, 15];
     const drawing = input.drawing(w - 2 * margin - NAMES_MM - 4);
@@ -306,10 +266,7 @@ export const writePdf = async (circuit: Circuit, input: PdfInput): Promise<Uint8
     for (const item of [...drawing.names, ...drawing.items])
       await drawItem(doc, page, moveItem(item, margin, margin + 12), fonts, 0);
   }
-  const tables = [
-    ...(input.settings ? [settingsTable(circuit, input.lang, input.unit)] : []),
-    ...(input.partsList ? [partsTable(circuit, input.lang), procurementTable(circuit)] : []),
-  ];
+  const tables = [...(input.settings ? [settingsTable(circuit, input.lang, input.unit)] : [])];
   drawTables(doc, tables, fonts.onest);
   if (input.embed) {
     await doc.attach(new TextEncoder().encode(writeCircuit(circuit)), `circuit${EXTENSION}`, {

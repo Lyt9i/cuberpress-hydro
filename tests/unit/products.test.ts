@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { procurementTable } from '../../src/files/pdf.ts';
 import { readText, writeCircuit } from '../../src/files/pstn.ts';
+import { documentPages } from '../../src/hydro/documents.ts';
 import { kitSchema, parsePrice, productSchema, samples, snapshot, specification } from '../../src/hydro/products.ts';
 import { printSpecs, readSpecs, validateProducts } from '../../src/hydro/stock.ts';
 import { templates } from '../../src/hydro/templates.ts';
@@ -32,7 +32,9 @@ test('Шаблон пресса и закупка без повторного п
   expect(bill.unassigned).toEqual([]);
   expect(bill.list.find((r) => r.item.model === 'Б-100')?.count).toBe(1);
   expect(bill.list.find((r) => r.item.model === 'М6×40')?.count).toBe(4);
-  expect(procurementTable(press).rows.some((row) => row[1]?.includes('М6×40') && row[2] === '4')).toBe(true);
+  const cells = documentPages(press, true, false)[0]?.items.filter((x) => x.kind === 'text') ?? [];
+  const bolt = cells.find((x) => x.text.includes('М6×40'));
+  expect(cells.some((x) => x.y === bolt?.y && x.text === '4' && x.x === 178)).toBe(true);
   expect(specification(station.parts).unassigned).toHaveLength(station.parts.length);
 });
 test('Объединение одинаковых позиций, изменение цены, исключения', () => {

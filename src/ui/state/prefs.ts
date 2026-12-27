@@ -84,11 +84,20 @@ const schema = z.object({
       frame: z.boolean(),
       settings: z.boolean(),
       partsList: z.boolean(),
+      spec: z.boolean().default(true),
       diagram: z.boolean().default(false),
       embed: z.boolean(),
       colour: z.boolean().default(true),
     })
-    .default({ frame: true, settings: true, partsList: true, diagram: false, embed: false, colour: true }),
+    .default({
+      frame: true,
+      settings: false,
+      partsList: false,
+      spec: true,
+      diagram: false,
+      embed: false,
+      colour: true,
+    }),
   /** Distance of the points parts snap to, millimetres */
   gridMm: z.number().min(0.5).max(50).default(GRID_MM),
   pressureUnit: z.enum(PRESSURE_UNITS).default('MPa'),
@@ -114,13 +123,13 @@ const schema = z.object({
     .default({ sizeMm: 4.233, stroke: '#17242B', fill: '', style: {} }),
   /** Choices of the last new circuit, offered for the next one */
   project: projectSchema.default({
-    format: 'A4',
+    format: 'A3',
     landscape: true,
     widthMm: 297,
     heightMm: 210,
     pressure: { pneumatic: 6, hydraulic: 50 },
     voltageV: 24,
-    stamp: 'short',
+    stamp: 'eskd',
     stampLang: 'auto',
     own: [],
     texts: {},
@@ -141,7 +150,22 @@ const read = (): Prefs => {
     // the tables of contacts used to be shown and hidden together with the numbers of paths
     const tables = saved?.pathNumbers === false ? { contactTables: false } : {};
     const parsed = schema.safeParse({ lang: 'ru', ...tables, ...saved });
-    if (parsed.success) return parsed.data;
+    if (parsed.success) {
+      const prefs = parsed.data;
+      // Upgrade the original empty preset for future drawings only.
+      if (
+        saved?.pdf &&
+        saved.pdf.spec === undefined &&
+        prefs.project.stamp === 'short' &&
+        prefs.project.format === 'A4' &&
+        prefs.project.landscape &&
+        !Object.values(prefs.project.texts).some(Boolean)
+      ) {
+        prefs.project.stamp = 'eskd';
+        prefs.project.format = 'A3';
+      }
+      return prefs;
+    }
   } catch {
     // no storage in this browser: the settings live until the page is closed
   }

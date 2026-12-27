@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { newId } from '../../circuit/edit.ts';
-import { schoolStamp, shortStamp } from '../../circuit/sheet.ts';
+import { prepareEskdSheets, schoolStamp, shortStamp } from '../../circuit/sheet.ts';
 import type { StampRow } from '../../circuit/types.ts';
+import { ESKD, eskdLabel, eskdStamp, isEskd, properties } from '../../hydro/frame.ts';
 import { Choice } from '../common/Choice.tsx';
 import { Dialog } from '../common/Dialog.tsx';
 import { StampLangChoice } from '../common/StampLangChoice.tsx';
 import { StampTable } from '../common/StampTable.tsx';
-import { change, say, setDialog, useEditor } from '../state/editor.ts';
+import { change, requestFit, say, setDialog, useEditor } from '../state/editor.ts';
 import { type Prefs, setPrefs, usePrefs } from '../state/prefs.ts';
 import { useLang, useT } from '../state/text.ts';
 
@@ -21,8 +22,15 @@ export const StampWindow = () => {
   const [asking, setAsking] = useState<string | null>(null);
   const { rows, visible } = circuit.stamp;
 
+  const gost = isEskd(circuit.stamp);
   const applyTemplate = (value: string): void => {
-    if (value === 'school') setRows(schoolStamp(lang).rows);
+    if (value === ESKD) {
+      change((d) => {
+        d.stamp = eskdStamp(properties(circuit.stamp)) as typeof d.stamp;
+        prepareEskdSheets(d);
+      });
+      requestFit();
+    } else if (value === 'school') setRows(schoolStamp(lang).rows);
     else if (value === 'short') setRows(shortStamp(lang).rows);
     else if (value === 'empty') setRows([{ id: newId('r'), cells: [{ id: newId('c'), label: '', value: '' }] }]);
     else setRows(templates.find((m) => m.name === value.slice(1))?.rows ?? rows);
@@ -53,8 +61,9 @@ export const StampWindow = () => {
           <Choice
             label={t('template')}
             value=""
-            text={t('templateCurrent')}
+            text={gost ? 'ЕСКД' : t('templateCurrent')}
             options={[
+              { value: ESKD, label: eskdLabel },
               { value: 'school', label: t('templateSchool') },
               { value: 'short', label: t('templateShort') },
               { value: 'empty', label: t('templateEmpty') },
@@ -64,27 +73,61 @@ export const StampWindow = () => {
           />
         </div>
       </div>
-      <StampTable
-        circuit={circuit}
-        onChange={(next, tag) =>
-          change((d) => {
-            d.stamp.rows = next as never;
-          }, tag)
-        }
-      />
-      <div className="field narrow">
-        {t('stampLang')}
-        <StampLangChoice
-          value={circuit.stamp.lang ?? 'auto'}
-          onChange={(l) =>
-            change((s) => {
-              if (l === 'auto') delete s.stamp.lang;
-              else s.stamp.lang = l;
-            })
-          }
-        />
-      </div>
-      <p className="faint">{t('stampNote')}</p>
+      {gost ? (
+        <>
+          <p className="faint">
+            Обозначение изделия укажите без кода схемы. Название берётся из заголовка проекта. Нумерация листов
+            автоматическая.
+          </p>
+          <div className="eskd-fields">
+            {rows
+              .flatMap((r) => r.cells)
+              .map((cell) => (
+                <label key={cell.id}>
+                  {cell.label}
+                  <input
+                    value={cell.value}
+                    maxLength={cell.id === 'letter' ? 3 : cell.id === 'code' ? 42 : 60}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      change((d) => {
+                        const target = d.stamp.rows.flatMap((r) => r.cells).find((v) => v.id === cell.id);
+                        if (target) target.value = value;
+                      }, `eskd-${cell.id}`);
+                    }}
+                  />
+                </label>
+              ))}
+          </div>
+        </>
+      ) : (
+        <>
+          {circuit.sheet.format === 'A4' && circuit.sheet.widthMm > 210 && (
+            <p className="faint">При выборе ЕСКД альбомные листы A4 будут расширены до A3 с сохранением координат.</p>
+          )}
+          <StampTable
+            circuit={circuit}
+            onChange={(next, tag) =>
+              change((d) => {
+                d.stamp.rows = next as never;
+              }, tag)
+            }
+          />
+          <div className="field narrow">
+            {t('stampLang')}
+            <StampLangChoice
+              value={circuit.stamp.lang ?? 'auto'}
+              onChange={(l) =>
+                change((s) => {
+                  if (l === 'auto') delete s.stamp.lang;
+                  else s.stamp.lang = l;
+                })
+              }
+            />
+          </div>
+          <p className="faint">{t('stampNote')}</p>
+        </>
+      )}
       <div className="dialog-end between">
         {asking === null ? (
           <button type="button" className="plain" disabled={rows.length === 0} onClick={() => setAsking('')}>

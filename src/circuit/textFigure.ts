@@ -14,6 +14,7 @@ export const FONT_FAMILIES: Readonly<Record<TextFont, string>> = {
   condensed: "'PistonPad Condensed', 'Arial Narrow', sans-serif",
   serif: "'PistonPad Serif', Georgia, serif",
   mono: "'PistonPad Mono', 'Courier New', monospace",
+  gost: 'OpenGost, sans-serif',
   hand: "'PistonPad Hand', cursive",
 };
 

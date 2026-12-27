@@ -74,7 +74,7 @@ export interface Node {
   readonly y: number;
 }
 
-export const TEXT_FONTS = ['onest', 'condensed', 'serif', 'mono', 'hand'] as const;
+export const TEXT_FONTS = ['onest', 'condensed', 'serif', 'mono', 'hand', 'gost'] as const;
 export type TextFont = (typeof TEXT_FONTS)[number];
 export type TextAlign = 'left' | 'center' | 'right';
 

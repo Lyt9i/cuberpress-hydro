@@ -4,11 +4,13 @@ import hand from '../assets/fonts/hand-400.ttf?url';
 import handBold from '../assets/fonts/hand-700.ttf?url';
 import mono from '../assets/fonts/mono-400.ttf?url';
 import monoBold from '../assets/fonts/mono-700.ttf?url';
+import gost from '../assets/fonts/OpenGostTypeB-Regular.ttf?url';
 import onest from '../assets/fonts/onest-400.ttf?url';
 import onestBold from '../assets/fonts/onest-600.ttf?url';
 import serif from '../assets/fonts/serif-400.ttf?url';
 import serifBold from '../assets/fonts/serif-700.ttf?url';
 import type { Circuit, TextFont } from '../circuit/types.ts';
+import { isEskd } from '../hydro/frame.ts';
 
 /** Files with the letters: ordinary and bold. They go into PDF, SVG and PNG, only those that are used */
 export const FONT_FILES: Readonly<Record<TextFont, readonly [regular: string, bold: string]>> = {
@@ -17,9 +19,14 @@ export const FONT_FILES: Readonly<Record<TextFont, readonly [regular: string, bo
   serif: [serif, serifBold],
   mono: [mono, monoBold],
   hand: [hand, handBold],
+  gost: [gost, gost],
 };
 
 /** Onest is always needed: names of parts and the title block are written with it */
 export const fontsOf = (circuit: Circuit): readonly TextFont[] => [
-  ...new Set<TextFont>(['onest', ...circuit.figures.flatMap((f) => (f.style?.font ? [f.style.font] : []))]),
+  ...new Set<TextFont>([
+    'onest',
+    ...(isEskd(circuit.stamp) ? ['gost' as const] : []),
+    ...circuit.figures.flatMap((f) => (f.style?.font ? [f.style.font] : [])),
+  ]),
 ];

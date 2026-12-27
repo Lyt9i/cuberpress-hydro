@@ -34,7 +34,18 @@ import { usePrefs } from './prefs.ts';
 export type Screen = 'start' | 'project' | 'editor' | 'guide' | 'parts' | 'study';
 export type Tool = 'select' | 'tube' | 'wire' | 'text' | 'rect' | 'ellipse';
 export type Dialog =
-  'settings' | 'stamp' | 'pdf' | 'hotkeys' | 'about' | 'part' | 'own' | 'bom' | 'products' | 'kit' | null;
+  | 'settings'
+  | 'stamp'
+  | 'specPreview'
+  | 'pdf'
+  | 'hotkeys'
+  | 'about'
+  | 'part'
+  | 'own'
+  | 'bom'
+  | 'products'
+  | 'kit'
+  | null;
 
 export interface Notice {
   readonly key: MessageKey;

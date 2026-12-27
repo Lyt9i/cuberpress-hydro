@@ -1,13 +1,15 @@
 import { produce } from 'immer';
 import { addPart } from '../circuit/edit.ts';
-import { emptyCircuit, shortStamp } from '../circuit/sheet.ts';
+import { emptyCircuit, sheetOf } from '../circuit/sheet.ts';
 import type { Circuit, LineEnd } from '../circuit/types.ts';
+import { eskdStamp } from './frame.ts';
 import { samples, snapshot } from './products.ts';
 
 // Independent teaching examples. Never share a saved document id with the source template.
 function example(name: string, mode: 'press' | 'power' | 'motor'): Circuit {
   return produce(emptyCircuit('hydraulic', name, 'ru'), (s) => {
-    s.stamp = shortStamp('ru') as typeof s.stamp;
+    s.sheet = sheetOf('A3', true);
+    s.stamp = eskdStamp({ code: `ДЕМО.00${mode === 'press' ? 1 : mode === 'power' ? 2 : 3}` }) as typeof s.stamp;
     const insert = (type: string, x: number, y: number, turn: 0 | 90 = 0) => addPart(s, `oil.${type}`, { x, y }, turn);
     const port = (part: string, id: string): LineEnd => ({ part, port: id });
     const link = (a: LineEnd, b: LineEnd, ...bends: [number, number][]) => {
@@ -69,6 +71,11 @@ function example(name: string, mode: 'press' | 'power' | 'motor'): Circuit {
         link(port(throttle, '1'), port(drive, '2'), [157.5, 30]);
         link(port(valve, '2'), port(drive, '1'), [187.5, 65], [215, 65], [215, 30]);
       }
+    }
+    // Centre the teaching example in the free drawing area of A3.
+    for (const point of [...s.parts, ...s.nodes, ...s.lines.flatMap((l) => l.points)]) {
+      point.x += 75;
+      point.y += 25;
     }
     if (mode === 'press') {
       for (const p of s.parts) {

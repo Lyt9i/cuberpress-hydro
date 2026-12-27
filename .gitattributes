@@ -1,0 +1,5 @@
+* text=auto
+*.ttf binary
+*.png binary
+index.html -diff linguist-generated=true
+pnpm-lock.yaml linguist-generated=true

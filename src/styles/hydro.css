@@ -1,0 +1,734 @@
+/* Cuberpress Hydro — project browser and drafting tools */
+:root {
+  --ink: #142e45;
+  --faint: #52677a;
+  --quiet: #eef3f8;
+  --edge: #d5dfe8;
+  --field: #93a6b8;
+  --accent: #175da4;
+  --tint: #e6f1fc;
+  --navy: #132a40;
+  --orange: #ff853e;
+}
+.hydro-brand,
+.start nav,
+.project-actions,
+.project-actions button,
+.quick-files,
+.quick-files button,
+.open-bom {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hydro-brand {
+  font-size: 21px;
+  color: white;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.hydro-brand b {
+  color: var(--orange);
+  font-weight: 550;
+}
+.start {
+  min-height: 100%;
+  background: #f4f7fa;
+  padding-bottom: 48px;
+}
+.start header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px max(5vw, (100% - 1150px) / 2);
+  background: var(--navy);
+  color: white;
+  border-bottom: 1px solid #ffffff24;
+}
+.start header .link {
+  font-size: 14px;
+  font-weight: 450;
+  color: #e3edf6;
+}
+.start header .link:hover {
+  background: #ffffff12;
+}
+.start main {
+  width: min(90%, 1150px);
+  margin: auto;
+}
+.hydro-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 228px;
+  color: white;
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+}
+.hydro-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0 -5vw 0 35%;
+  background: linear-gradient(#84b3de16 1px, transparent 1px), linear-gradient(90deg, #84b3de16 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(90deg, transparent, #000 38%, #000 85%, transparent);
+}
+.hydro-intro > div {
+  z-index: 1;
+}
+.start h1 {
+  font-size: clamp(29px, 3.35vw, 46px);
+  letter-spacing: -0.045em;
+  line-height: 1.16;
+  font-weight: 600;
+}
+.cylinder-drawing {
+  position: absolute;
+  right: 0;
+  width: 46%;
+  height: 98%;
+}
+.project-actions {
+  margin-top: 30px;
+  gap: 14px;
+}
+.project-actions button {
+  padding: 0 20px;
+  min-height: 46px;
+  color: white;
+  border: 1px solid #ffffff69;
+  border-radius: 8px;
+  font-weight: 550;
+}
+.project-actions button:hover {
+  background: #ffffff14;
+}
+.project-actions .create {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #15293a;
+}
+.project-actions .create:hover {
+  background: #ff985b;
+}
+.start :is(header, .hydro-intro) :focus-visible {
+  outline-color: white;
+}
+.start .mine {
+  margin-top: 30px;
+  min-height: 38px;
+  align-items: center;
+}
+.mine h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.mine .link {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 36px;
+}
+.hydro-templates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 12px;
+}
+.hydro-templates button {
+  text-align: left;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+}
+.plan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(#bed0e1 0.8px, transparent 0.95px) center / 14px 14px,
+    #f9fcff;
+  height: clamp(154px, 23vh, 220px);
+  padding: 14px;
+}
+.plan svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plan path[stroke]:not([stroke="none"]) {
+  stroke: #1d476b;
+  stroke-width: 1.18;
+  vector-effect: non-scaling-stroke;
+}
+.plan path[fill="#17242B"] {
+  fill: #1d476b;
+}
+.plan-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #e6ecf2;
+  padding: 16px 18px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.plan-title svg {
+  color: var(--accent);
+}
+.hydro-templates button:hover {
+  border-color: #518ac6;
+  box-shadow: 0 4px 14px #21405d12;
+}
+.hydro-templates button:hover .plan-title {
+  color: var(--accent);
+}
+.hydro-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  background: white;
+  color: #304e68;
+  font-weight: 550;
+  padding: 28px 14px;
+  border: 1px dashed #aec1d2;
+  border-radius: 10px;
+  margin-top: 10px;
+  text-align: left;
+}
+.hydro-drop svg {
+  color: var(--accent);
+  flex: none;
+}
+.hydro-drop small {
+  display: block;
+  margin-top: 4px;
+}
+.hydro-drop:hover {
+  background: var(--tint);
+}
+.top {
+  background: var(--navy);
+  font-size: 14px;
+  font-weight: 500;
+}
+.top .hydro-brand {
+  font-size: 18px;
+}
+.top .hydro-brand svg {
+  width: 30px;
+}
+.quick-files button,
+.open-bom {
+  height: 38px;
+  border-radius: 7px;
+  padding: 0 12px;
+  font-weight: 550;
+  gap: 6px;
+}
+.quick-files button {
+  border: 1px solid #ffffff59;
+}
+.quick-files button:hover {
+  background: #ffffff20;
+}
+.quick-files button:last-child {
+  color: var(--navy);
+  background: var(--orange);
+  border-color: transparent;
+}
+.top .title input {
+  border-color: #ffffff30;
+  background: #ffffff0e;
+  height: 38px;
+  border-radius: 7px;
+}
+.top .modes {
+  background: #ffffff1a;
+  border-radius: 8px;
+}
+.top .modes button {
+  height: 32px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+.top .section {
+  display: none;
+}
+.page .top .section {
+  display: block;
+}
+.toolbar {
+  min-height: 56px;
+  padding: 6px 14px;
+  gap: 10px;
+}
+.tools:not(.wide) button {
+  min-width: 49px;
+  height: 48px;
+  font-size: 11px;
+  padding: 3px 6px;
+  gap: 3px;
+  border-radius: 6px;
+}
+.tools button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.tools button svg {
+  width: 19px;
+  height: 19px;
+}
+.run,
+.open-bom {
+  width: auto;
+  min-height: 38px;
+  height: auto;
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 7px;
+  gap: 8px;
+  font-weight: 600;
+}
+.open-bom {
+  margin-left: auto;
+  background: var(--quiet);
+  color: var(--ink);
+}
+.open-bom:hover {
+  background: #dbe7f2;
+}
+.run {
+  background: #107455;
+}
+.library-top {
+  padding: 12px;
+  gap: 8px;
+}
+.library .switch button {
+  font-size: 14px;
+  min-height: 32px;
+}
+.library .switch button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.search button,
+.search input {
+  height: 36px;
+  border-radius: 6px;
+}
+.search button {
+  width: 32px;
+}
+.search input {
+  padding: 0 10px;
+  font-size: 14px;
+  border: 1px solid var(--edge);
+}
+.groups {
+  padding: 0 12px 14px;
+}
+.groups .group {
+  font-size: 14px;
+}
+.cells button {
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.cells button:hover {
+  background-color: var(--tint);
+}
+.panel .field input[type="text"] {
+  width: 100%;
+}
+.hydro-list {
+  overflow: auto;
+  max-height: 58vh;
+}
+.hydro-list table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.hydro-list th,
+.hydro-list td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+  min-width: 80px;
+}
+.hydro-list th {
+  background: var(--quiet);
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+.hydro-list td:nth-child(2) {
+  min-width: 180px;
+}
+.hydro-list button {
+  color: var(--accent);
+  font-weight: 650;
+}
+.hydro-list button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1250px) {
+  .quick-files button span,
+  .modes span,
+  .open-bom span,
+  .favourites > p {
+    display: none;
+  }
+  .open-bom {
+    padding: 9px;
+  }
+}
+@media (max-width: 1120px), (max-height: 760px) {
+  .tools:not(.wide) button {
+    min-width: 35px;
+    height: 38px;
+  }
+  .toolbar {
+    min-height: 49px;
+  }
+}
+@media (max-width: 920px) {
+  .top .hydro-brand > span,
+  .quick-files button:first-child {
+    display: none;
+  }
+  .toolbar {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  .hydro-templates {
+    gap: 12px;
+  }
+  .plan-title {
+    font-size: 15px;
+    padding: 12px;
+  }
+  .quick-files button {
+    padding: 0 7px;
+  }
+}
+@media (max-width: 760px) {
+  .start header {
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+  .start nav {
+    gap: 2px;
+  }
+  .start nav .link {
+    font-size: 13px;
+    gap: 5px;
+    min-height: 34px;
+  }
+  .cylinder-drawing {
+    display: none;
+  }
+  .hydro-intro {
+    min-height: 175px;
+  }
+  .hydro-intro > div {
+    width: 100%;
+  }
+  .project-actions {
+    gap: 9px;
+    margin-top: 20px;
+  }
+  .project-actions button {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .hydro-templates {
+    grid-template-columns: 1fr;
+  }
+  .hydro-templates button {
+    display: flex;
+    align-items: center;
+  }
+  .plan {
+    height: 100px;
+    width: 35%;
+    padding: 7px;
+  }
+  .plan-title {
+    flex: 1;
+    border: 0;
+  }
+  .mine h2 {
+    font-size: 19px;
+  }
+  .start .mine {
+    margin-top: 20px;
+  }
+  .start .mine .link {
+    font-size: 12px;
+    padding: 0;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .tools:not(.wide) {
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .tools:not(.wide) button {
+    min-width: 32px;
+  }
+  .tools hr {
+    min-width: 1px;
+    margin: 0 3px;
+  }
+  .editor .run {
+    min-height: 32px;
+    padding: 7px 12px;
+  }
+  .open-bom {
+    min-height: 32px;
+    padding: 6px 10px;
+  }
+  .open-bom span {
+    display: inline;
+  }
+  .top .title {
+    min-width: 125px;
+  }
+  .top .menus {
+    flex-wrap: wrap;
+  }
+  .top .menu > button {
+    font-size: 13px;
+    padding: 0 5px;
+  }
+  .quick-files button,
+  .top .logo,
+  .top .menu > button {
+    height: 34px;
+  }
+}
+@media (max-width: 510px) {
+  .start nav .link:first-child {
+    display: none;
+  }
+  .start .hydro-brand {
+    font-size: 17px;
+    gap: 4px;
+  }
+  .start nav .link {
+    font-size: 12px;
+  }
+  .start nav svg {
+    width: 16px;
+  }
+  .start h1 {
+    font-size: clamp(22px, 6.9vw, 31px);
+  }
+  .project-actions button {
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+}
+
+.stage {
+  background: #e4ebf1;
+}
+.inspector {
+  border-right: 1px solid var(--edge);
+  flex: 0 0 clamp(262px, 20vw, 322px);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.turned .inspector {
+  border-right: 0;
+  border-left: 1px solid var(--edge);
+}
+.inspector h2,
+.inspector h3,
+.inspector section p,
+.inspector .full-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.inspector h2 {
+  min-height: 55px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.inspector h2 button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+}
+.inspector h2 button:hover {
+  background: var(--quiet);
+}
+.inspector .faint {
+  margin: 0 18px;
+  line-height: 1.55;
+}
+.inspector .panel {
+  flex: 1;
+  max-height: none;
+  padding: 14px 16px;
+}
+.inspector .edge {
+  display: none;
+}
+.inspector .panel .faint {
+  margin: 0;
+}
+.inspector .what {
+  font-weight: 550;
+  color: var(--ink);
+}
+.inspector .panel .field input {
+  height: 35px;
+  border-radius: 6px;
+  border-color: #bac8d5;
+}
+.hydro-row-list {
+  border-block: 1px solid var(--edge);
+  overflow-y: auto;
+  min-height: 90px;
+}
+.hydro-row-list button {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 10px 16px;
+}
+.hydro-row-list button + button {
+  border-top: 1px solid var(--quiet);
+}
+.hydro-row-list button:hover,
+.inspector .full-list:hover {
+  background: var(--tint);
+}
+.hydro-row-list b {
+  flex: none;
+  width: 39px;
+  font-weight: 650;
+  color: #16589b;
+  overflow-wrap: anywhere;
+}
+.hydro-row-list small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.inspector .full-list {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 550;
+  padding: 12px 16px;
+}
+.inspector section {
+  margin-top: auto;
+  border-top: 1px solid var(--edge);
+  padding: 16px;
+  max-height: 34%;
+  overflow: auto;
+}
+.inspector h3 {
+  font-weight: 600;
+  font-size: 14px;
+}
+.inspector section p {
+  color: #157352;
+  font-size: 13px;
+  margin-top: 8px;
+  gap: 6px;
+  justify-content: start;
+}
+.inspector section button {
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #974311;
+  margin-top: 9px;
+}
+.inspector section button:hover {
+  text-decoration: underline;
+}
+@media (min-width: 1280px) and (max-width: 1460px) {
+  .library {
+    flex-basis: min(var(--library, 285px), 50vw);
+  }
+  .bottom {
+    padding: 6px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .bottom .zoom .fit {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 600px) {
+  .top .quick-files {
+    order: 6;
+  }
+  .top .title {
+    flex: 1 1 62%;
+  }
+  .title input {
+    height: 32px;
+  }
+  .bottom .chooser,
+  .bottom .chooser + button:not(.gear) {
+    display: none;
+  }
+  .bottom .tabs {
+    max-width: 45%;
+  }
+  .bottom .zoom button {
+    min-width: 28px;
+    padding: 0 4px;
+  }
+}
+
+.library .cells .part-cell > button[data-part] span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.library .cells .part-cell > button[data-part] svg {
+  height: 52px;
+}
+.library .cells .part-cell > button[data-part] {
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .work .library {
+    flex: 0 0 38%;
+  }
+  .library .cells .part-cell > button[data-part] svg {
+    height: 38px;
+  }
+  .library .cells .part-cell > button[data-part] span {
+    -webkit-line-clamp: 2;
+  }
+}

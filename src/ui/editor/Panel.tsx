@@ -9,6 +9,7 @@ import { route, segmentsOf } from '../../circuit/route.ts';
 import { sheetAt } from '../../circuit/sheet.ts';
 import { partTitle } from '../../circuit/title.ts';
 import type { Figure, Line, PlacedPart } from '../../circuit/types.ts';
+import { primary } from '../../hydro/products.ts';
 import { hintOf } from '../../study/hints.ts';
 import { Choice } from '../common/Choice.tsx';
 import { ColourChoice, useColours } from '../common/ColourChoice.tsx';
@@ -17,7 +18,7 @@ import { PartFields } from '../common/PartFields.tsx';
 import { SizeEdge } from '../common/SizeEdge.tsx';
 import { goToPart, sheetName } from '../sheet/jump.ts';
 import { bringIntoView } from '../sheet/view.ts';
-import { change, flash, select, showSheet, useEditor } from '../state/editor.ts';
+import { change, flash, select, setDialog, showSheet, useEditor } from '../state/editor.ts';
 import { PANEL_LEAST, PANEL_MOST, PANEL_PCT, setPrefs, usePrefs } from '../state/prefs.ts';
 import { useLang, useT } from '../state/text.ts';
 import { ArrangePanel } from './ArrangePanel.tsx';
@@ -253,6 +254,12 @@ export const Panel = ({ dedicated = false }: { dedicated?: boolean }) => {
         {part && (
           <>
             <p className="what">{partTitle(part, lang)}</p>
+            {part.type.startsWith('oil.') && (
+              <button type="button" className="stock-open" onClick={() => setDialog('kit')}>
+                Комплектация · {part.kit?.length ?? 0}
+                <small>{primary(part)?.model || primary(part)?.name || part.accounted || 'Выбрать изделия'}</small>
+              </button>
+            )}
             <Hint part={part} />
             <PartFields key={part.id} part={part} />
             <Linked part={part} />

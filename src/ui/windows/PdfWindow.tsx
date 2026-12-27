@@ -101,6 +101,9 @@ export const PdfWindow = () => {
               </span>
             </label>
           ))}
+          {circuit.parts.some((p) => p.kit?.length) && (
+            <p className="faint">Перечень включает спецификацию без цен. Вложение проекта содержит цены и состав.</p>
+          )}
           <p className="faint">{t('pdfRemember')}</p>
           <div className="dialog-end">
             {CAN_PRINT && (

@@ -6,7 +6,7 @@ import { partTitle } from '../../circuit/title.ts';
 import { Icon } from '../common/Icon.tsx';
 import { goToPart } from '../sheet/jump.ts';
 import { Preview } from '../start/Preview.tsx';
-import { useEditor } from '../state/editor.ts';
+import { setDialog, useEditor } from '../state/editor.ts';
 import { circuitOfOwn, type OwnPart, placingOf, removeOwn } from '../state/ownParts.ts';
 import { LIBRARY_WIDTH, setPrefs, usePrefs } from '../state/prefs.ts';
 import { DOMAIN_NAMES, useLang, useT } from '../state/text.ts';
@@ -195,6 +195,19 @@ export const Library = ({ inlinePanel }: { inlinePanel: boolean }) => {
         </div>
       </div>
       <div className="groups">
+        {domain === 'hydraulic' && (
+          <button
+            type="button"
+            className="stock-open"
+            onClick={() => {
+              useEditor.setState({ placing: null });
+              setDialog('products');
+            }}
+          >
+            <Icon name="list" size={17} />
+            Каталог комплектующих
+          </button>
+        )}
         {onSheet.length > 0 && (
           <section>
             <h2 className="group">{t('onTheSheet')}</h2>

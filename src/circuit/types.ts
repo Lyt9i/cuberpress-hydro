@@ -1,5 +1,6 @@
 import type { Domain, Fields, Medium, ValveSpec } from '../catalog/types.ts';
 import type { Point, Rotation } from '../geometry.ts';
+import type { Item } from '../hydro/products.ts';
 import type { Lang } from '../i18n/lang.ts';
 
 export type { Domain, Medium };
@@ -11,6 +12,8 @@ export interface CoilNames {
 }
 
 export interface PlacedPart {
+  readonly kit?: readonly Item[];
+  readonly accounted?: string;
   readonly manufacturer?: string;
   readonly article?: string;
   readonly id: string;

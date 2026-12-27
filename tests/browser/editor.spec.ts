@@ -48,6 +48,7 @@ const saveCircuit = async (page: Page) => {
 
 test.beforeEach(async ({ page }) => {
   page.setDefaultTimeout(7500);
+  await page.context().setOffline(true);
   await page.goto(pathToFileURL(resolve('index.html')).href);
   await expect(page.getByRole('heading', { name: 'Гидравлические схемы' })).toBeVisible();
 });
@@ -106,4 +107,107 @@ test('Узкий экран и все шаблоны', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await page.locator('.top .logo').click();
   }
+});
+test('Каталог, фото, Excel, JSON, размещение и снимок в схеме', async ({ page }) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await button('Каталог комплектующих').click();
+  await button('Новое изделие').click();
+  await page.getByLabel('Наименование', { exact: true }).fill('Насос & тест');
+  await page.getByLabel('Категория', { exact: true }).fill('Насосы');
+  await page.getByLabel('Модель / артикул').fill('00123');
+  await page.getByLabel('Цена за штуку').fill('123,45');
+  await page.getByLabel('Символ на схеме').selectOption('oil.fixed-displacement-pump');
+  await button('+ Подача, л/мин').click();
+  await page.getByLabel('Значение', { exact: true }).fill('60');
+  await page.locator('.stock-photo input').setInputFiles('docs/editor.png');
+  await expect(page.locator('.stock-photo img')).toBeVisible();
+  await button('Сохранить изделие').click();
+  await expect(page.locator('.stock-row')).toContainText('Насос & тест');
+  await page.reload();
+  await button('Каталог комплектующих').click();
+  await expect(page.locator('.stock-detail img')).toBeVisible();
+  const json = await saved(page, () => button('Копия JSON').click());
+  const excel = await saved(page, () => button('Excel').click());
+  const backup = JSON.parse(await readFile(json.path, 'utf8'));
+  expect(backup.products[0].photo.startsWith('data:image/jpeg')).toBe(true);
+  const upload = page.locator('.stock-upload input');
+  await upload.setInputFiles({ name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.locator('.stock-row')).toHaveCount(1);
+  await upload.setInputFiles({
+    name: excel.name,
+    mimeType: 'application/octet-stream',
+    buffer: await readFile(excel.path),
+  });
+  await button('Применить импорт').click();
+  await expect(page.locator('.stock-row')).toHaveCount(1);
+  await expect(page.locator('.stock-detail img')).toBeVisible();
+  await expect(page.locator('.stock-detail')).toContainText('00123');
+  page.once('dialog', (d) => void d.accept());
+  await button('Удалить изделие').click();
+  await expect(page.locator('.stock-row')).toHaveCount(0);
+  await upload.setInputFiles({ name: json.name, mimeType: 'application/json', buffer: await readFile(json.path) });
+  await button('Применить импорт').click();
+  await expect(page.locator('.stock-detail img')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.locator('.create').click();
+  await page.locator('.library .stock-open').click();
+  await button('Разместить на листе').click();
+  await page.mouse.click(...(await toScreen(page, [105, 55])));
+  await page.locator('.panel .stock-open').click();
+  await button('Демо · 12').click();
+  await page.getByLabel('Поиск по каталогу').fill('Винт');
+  await button('+ Комплектующее').click();
+  await page.getByLabel('Количество М6×40').fill('4');
+  await button('Сохранить состав').click();
+  await expect(page.locator('.panel .stock-open')).toContainText('2');
+  const file = await saved(page, () => page.keyboard.press('Control+s'));
+  const buffer = await readFile(file.path);
+  const item = JSON.parse(buffer.toString()).parts[0].kit[0];
+  expect(item.cents).toBe(12345);
+  expect(item).not.toHaveProperty('photo');
+  await page.keyboard.press('Control+z');
+  expect((await saveCircuit(page)).parts[0].kit).toHaveLength(1);
+  await page.keyboard.press('Control+y');
+  await page.locator('.library .stock-open').click();
+  await button('Изменить').click();
+  await page.getByLabel('Цена за штуку').fill('999');
+  await button('Сохранить изделие').click();
+  await expect(page.locator('.stock-detail strong')).toContainText('999');
+  await page.keyboard.press('Escape');
+  await page.locator('.top .logo').click();
+  const chooser = page.waitForEvent('filechooser');
+  await button('Открыть файл').click();
+  await (await chooser).setFiles({ name: file.name, mimeType: 'application/json', buffer });
+  await page.locator('.open-bom').click();
+  await button('Спецификация').click();
+  await expect(page.locator('.bom-tools strong')).toContainText('171,45');
+  const priced = await saved(page, () => button('Скачать CSV').click());
+  expect(await readFile(priced.path, 'utf8')).toContain('123,45');
+  await page.getByLabel('С ценами').uncheck();
+  const noPrice = await saved(page, () => button('Скачать CSV').click());
+  expect(await readFile(noPrice.path, 'utf8')).not.toContain('123,45');
+  const spec = await saved(page, () => button('Скачать Excel').click());
+  expect((await readFile(spec.path)).subarray(0, 2).toString()).toBe('PK');
+});
+
+test('Узкий экран, привязка без цены и сохранение в черновике', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('.hydro-templates button').first().click();
+  await page.locator('.open-bom').click();
+  await page.locator('.hydro-list button').filter({ hasText: 'Р1' }).click();
+  const kit = page.locator('.panel .stock-open');
+  await kit.click();
+  await expect(page.locator('.stock-detail')).toContainText('РГ-40');
+  await page.getByLabel('Поиск по каталогу').fill('Кольцо');
+  await page.getByText('+ Комплектующее', { exact: true }).click();
+  await page.getByText('Сохранить состав', { exact: true }).click();
+  await expect(kit).toContainText('4');
+  await page.locator('.top .logo').click();
+  await page.reload();
+  await page.locator('.saved .picture').first().click();
+  await page.locator('.open-bom').click();
+  await page.getByText('Спецификация', { exact: true }).click();
+  await expect(page.locator('.bom-tools strong')).toContainText('Частичная сумма');
+  await expect(page.getByText(/Расчёт неполный/)).toContainText('Без цены — 1');
 });

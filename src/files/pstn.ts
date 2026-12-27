@@ -7,6 +7,7 @@ import { TEXT_PCT } from '../circuit/labels.ts';
 import { completeLinks } from '../circuit/links.ts';
 import { endPlace } from '../circuit/parts.ts';
 import { type Circuit, SHEET_FORMATS, TEXT_FONTS } from '../circuit/types.ts';
+import { kitSchema } from '../hydro/products.ts';
 import { LANGS } from '../i18n/lang.ts';
 import { fillFields, upgrade } from './upgrade.ts';
 
@@ -84,6 +85,8 @@ const circuitSchema = z.object({
       rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]),
       mirrored: z.boolean(),
       name: z.string().max(60),
+      kit: kitSchema.exactOptional(),
+      accounted: z.string().trim().min(1).max(120).exactOptional(),
       manufacturer: z.string().max(100).exactOptional(),
       article: z.string().max(100).exactOptional(),
       fields: z.partialRecord(z.enum(FIELD_IDS), number),

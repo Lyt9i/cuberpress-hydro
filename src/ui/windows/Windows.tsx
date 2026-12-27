@@ -1,4 +1,5 @@
 import { ListWindow } from '../../hydro/ListWindow.tsx';
+import { ProductsWindow } from '../../hydro/ProductsWindow.tsx';
 import { useEditor } from '../state/editor.ts';
 import { AboutWindow } from './AboutWindow.tsx';
 import { HotkeysWindow } from './HotkeysWindow.tsx';
@@ -12,6 +13,9 @@ import { StampWindow } from './StampWindow.tsx';
 export const Windows = () => {
   const dialog = useEditor((s) => s.dialog);
   switch (dialog) {
+    case 'products':
+    case 'kit':
+      return <ProductsWindow />;
     case 'bom':
       return <ListWindow />;
     case 'settings':

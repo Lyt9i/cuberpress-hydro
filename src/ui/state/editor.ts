@@ -27,12 +27,14 @@ import {
 import type { Circuit } from '../../circuit/types.ts';
 import { keepCircuit, type SavedCircuit } from '../../files/browser.ts';
 import { GRID_MM, joinBoxes, type Point, snap } from '../../geometry.ts';
+import type { Item } from '../../hydro/products.ts';
 import type { MessageKey } from '../../i18n/index.ts';
 import { usePrefs } from './prefs.ts';
 
 export type Screen = 'start' | 'project' | 'editor' | 'guide' | 'parts' | 'study';
 export type Tool = 'select' | 'tube' | 'wire' | 'text' | 'rect' | 'ellipse';
-export type Dialog = 'settings' | 'stamp' | 'pdf' | 'hotkeys' | 'about' | 'part' | 'own' | 'bom' | null;
+export type Dialog =
+  'settings' | 'stamp' | 'pdf' | 'hotkeys' | 'about' | 'part' | 'own' | 'bom' | 'products' | 'kit' | null;
 
 export interface Notice {
   readonly key: MessageKey;
@@ -76,6 +78,7 @@ interface EditorState {
   /** A part that a list points to: it lights up on the sheet */
   readonly shown: string | null;
   /** Part from the library that follows the mouse */
+  readonly placingItem: Item | null;
   readonly placing: string | null;
   /** Cylinder the new limit switch belongs to */
   readonly placingFor: string | null;
@@ -105,6 +108,7 @@ export const useEditor = create<EditorState>()(() => ({
   valveOf: null,
   renaming: null,
   shown: null,
+  placingItem: null,
   placing: null,
   placingFor: null,
   placingName: null,

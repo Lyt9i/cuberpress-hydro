@@ -8,7 +8,14 @@ import { useLang, useT } from '../state/text.ts';
 
 /** The next click on the sheet puts this part there. Dragging it to the sheet does the same */
 const startPlacing = (part: string): void =>
-  useEditor.setState({ placing: part, placingFor: null, placingName: null, tool: 'select', selection: [] });
+  useEditor.setState({
+    placing: part,
+    placingItem: null,
+    placingFor: null,
+    placingName: null,
+    tool: 'select',
+    selection: [],
+  });
 
 export const toggleFavourite = (id: string): void => {
   const { favourites } = usePrefs.getState();

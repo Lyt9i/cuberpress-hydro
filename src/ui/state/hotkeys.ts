@@ -61,6 +61,7 @@ const letter = (e: KeyboardEvent): string =>
 
 export const onKey = (e: KeyboardEvent): void => {
   const s = useEditor.getState();
+  if (s.dialog === 'products' || s.dialog === 'kit') return;
   const target = e.target as HTMLElement;
   const typing =
     /^(TEXTAREA|SELECT)$/.test(target.tagName) ||

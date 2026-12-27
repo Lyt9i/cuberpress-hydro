@@ -48,6 +48,10 @@ export const Start = () => {
             <Icon name="library" size={18} />
             Символы
           </button>
+          <button type="button" className="link" onClick={() => setDialog('products')}>
+            <Icon name="list" size={18} />
+            Каталог комплектующих
+          </button>
           <button type="button" className="link" onClick={() => goTo('guide')}>
             <Icon name="book" size={18} />
             Руководство

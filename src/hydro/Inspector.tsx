@@ -8,6 +8,7 @@ import { goToPart } from '../ui/sheet/jump.ts';
 import { select, setDialog, useEditor } from '../ui/state/editor.ts';
 import { problemText } from '../ui/state/problemText.ts';
 import { useT } from '../ui/state/text.ts';
+import { primary } from './products.ts';
 
 export const Inspector = () => {
   const circuit = useEditor((s) => s.circuit);
@@ -44,7 +45,7 @@ export const Inspector = () => {
                   <b>{p.name || '—'}</b>
                   <span>
                     {partTitle(p, 'ru')}
-                    {p.article && <small>{p.article}</small>}
+                    {(primary(p) || p.article) && <small>{primary(p)?.model || primary(p)?.name || p.article}</small>}
                   </span>
                 </button>
               ))}
@@ -52,7 +53,7 @@ export const Inspector = () => {
           )}
           {parts.length > 0 && (
             <button className="full-list" type="button" onClick={() => setDialog('bom')}>
-              Открыть перечень
+              Перечень и спецификация
               <Icon name="arrow" size={16} />
             </button>
           )}

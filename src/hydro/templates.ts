@@ -2,6 +2,7 @@ import { produce } from 'immer';
 import { addPart } from '../circuit/edit.ts';
 import { emptyCircuit, shortStamp } from '../circuit/sheet.ts';
 import type { Circuit, LineEnd } from '../circuit/types.ts';
+import { samples, snapshot } from './products.ts';
 
 // Independent teaching examples. Never share a saved document id with the source template.
 function example(name: string, mode: 'press' | 'power' | 'motor'): Circuit {
@@ -67,6 +68,22 @@ function example(name: string, mode: 'press' | 'power' | 'motor'): Circuit {
         link(port(valve, '4'), port(throttle, '2'), [182.5, 65], [157.5, 65]);
         link(port(throttle, '1'), port(drive, '2'), [157.5, 30]);
         link(port(valve, '2'), port(drive, '1'), [187.5, 65], [215, 65], [215, 30]);
+      }
+    }
+    if (mode === 'press') {
+      for (const p of s.parts) {
+        if (p.id === back || p.id === drain) {
+          p.accounted = 'Общий бак насосной станции';
+          continue;
+        }
+        const product = samples.find((x) => x.symbol === p.type);
+        if (!product) continue;
+        p.kit = [snapshot(product)];
+        if (p.type.includes('hand-lever')) {
+          for (const extra of samples.filter((x) => ['М6×40', 'ПЛ-06'].includes(x.model))) {
+            p.kit.push({ ...snapshot(extra, 'Комплектующее'), qty: extra.model === 'М6×40' ? 4 : 1 });
+          }
+        }
       }
     }
   });

@@ -16,6 +16,7 @@ import { portsOf, valveOf } from '../../circuit/parts.ts';
 import { selectivityOf } from '../../circuit/protection.ts';
 import { partTitle } from '../../circuit/title.ts';
 import type { PlacedPart } from '../../circuit/types.ts';
+import { primary } from '../../hydro/products.ts';
 import { change, say, useEditor } from '../state/editor.ts';
 import { useLang, useT } from '../state/text.ts';
 import { Choice } from './Choice.tsx';
@@ -295,6 +296,7 @@ export const PartFields = ({ part }: { readonly part: PlacedPart }) => {
               type="text"
               maxLength={100}
               disabled={!editing}
+              placeholder={field === 'manufacturer' ? primary(part)?.maker : primary(part)?.model}
               value={part[field] ?? ''}
               onChange={(e) => {
                 const value = e.target.value;

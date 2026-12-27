@@ -187,9 +187,10 @@ export const Sheet = () => {
             // the mark of a wire lies right on it
             const wire = isWireMark(placing) ? wireUnder(s as Circuit, at, 4) : undefined;
             id = addPart(s, placing, wire?.at ?? at);
-            const { placingFor, placingName } = useEditor.getState();
+            const { placingFor, placingName, placingItem } = useEditor.getState();
             if (placingFor) joinCylinder(s, id, placingFor);
             const part = s.parts.find((p) => p.id === id);
+            if (part && placingItem && placing.startsWith('oil.')) part.kit = [placingItem];
             if (part && placingName) part.name = placingName;
           });
           placedAt.current = { part: id, timeMs: e.timeStamp };

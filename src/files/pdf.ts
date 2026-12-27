@@ -21,6 +21,7 @@ import { sheetsOf } from '../circuit/sheet.ts';
 import { partTitle } from '../circuit/title.ts';
 import type { Circuit, TextFont } from '../circuit/types.ts';
 import { fromBar, type PressureUnit, pressureName } from '../circuit/units.ts';
+import { primary, specification } from '../hydro/products.ts';
 import { type Lang, translate } from '../i18n/index.ts';
 import { FONT_FILES, fontsOf } from './fonts.ts';
 import { EXTENSION, fileName, type ReadResult, readText, writeCircuit } from './pstn.ts';
@@ -158,8 +159,16 @@ export const partsTable = (circuit: Circuit, lang: Lang): Table => {
   const byTitle = new Map<string, { title: string; names: string[] }>();
   for (const p of circuit.parts) {
     if (isWireMark(p.type)) continue;
-    const title = [partTitle(p, lang), p.manufacturer, p.article].filter(Boolean).join(' · ');
-    const key = JSON.stringify([p.type, p.fields, p.valve, p.manufacturer, p.article]);
+    const title = [partTitle(p, lang), p.manufacturer || primary(p)?.maker, p.article || primary(p)?.model]
+      .filter(Boolean)
+      .join(' · ');
+    const key = JSON.stringify([
+      p.type,
+      p.fields,
+      p.valve,
+      p.manufacturer || primary(p)?.maker,
+      p.article || primary(p)?.model,
+    ]);
     const entry = byTitle.get(key) ?? { title, names: [] };
     entry.names.push(p.name);
     byTitle.set(key, entry);
@@ -177,10 +186,34 @@ export const partsTable = (circuit: Circuit, lang: Lang): Table => {
   };
 };
 
+export function procurementTable(circuit: Circuit): Table {
+  const { list, demo, unassigned } = specification(circuit.parts);
+  return {
+    title: ['Спецификация', demo ? 'демо' : '', unassigned.length ? 'неполная' : ''].filter(Boolean).join(' · '),
+    head: ['Поз.', 'Изделие', 'Кол-во, шт.'],
+    rows: list.map(({ positions, item, count }) => [
+      positions.map((p) => p.name || partTitle(p, 'ru')).join(', '),
+      [item.name, item.model, item.maker, item.demo ? '(демо)' : ''].filter(Boolean).join(' · '),
+      String(count),
+    ]),
+  };
+}
 const wrap = (value: string, font: PDFFont, size: number, width: number): string[] => {
   const rows: string[] = [];
   let row = '';
-  for (const word of value.split(' ')) {
+  for (const word of value.split(/\s+/)) {
+    if (font.widthOfTextAtSize(word, size) > width) {
+      if (row) rows.push(row);
+      row = '';
+      for (const char of word) {
+        if (font.widthOfTextAtSize(row + char, size) > width) {
+          rows.push(row);
+          row = '';
+        }
+        row += char;
+      }
+      continue;
+    }
     const next = row ? `${row} ${word}` : word;
     if (row && font.widthOfTextAtSize(next, size) > width) {
       rows.push(row);
@@ -275,7 +308,7 @@ export const writePdf = async (circuit: Circuit, input: PdfInput): Promise<Uint8
   }
   const tables = [
     ...(input.settings ? [settingsTable(circuit, input.lang, input.unit)] : []),
-    ...(input.partsList ? [partsTable(circuit, input.lang)] : []),
+    ...(input.partsList ? [partsTable(circuit, input.lang), procurementTable(circuit)] : []),
   ];
   drawTables(doc, tables, fonts.onest);
   if (input.embed) {

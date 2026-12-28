@@ -74,7 +74,7 @@ export const ActuatorPicture = ({
       width="51"
       height="40"
       fill="none"
-      stroke="#17242B"
+      stroke="currentColor"
       strokeWidth="1.2"
       strokeLinejoin="round"
       strokeLinecap="round"
@@ -84,7 +84,7 @@ export const ActuatorPicture = ({
       {drawn.map((p) => (
         <g key={p.kind}>
           <path d={p.d} />
-          {p.solid && <path d={p.solid} fill="#17242B" />}
+          {p.solid && <path d={p.solid} fill="currentColor" />}
         </g>
       ))}
     </svg>

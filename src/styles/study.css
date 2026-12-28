@@ -11,7 +11,7 @@
   text-align: left;
 }
 .study .saved .study-card:hover {
-  color: #1259c3;
+  color: var(--accent);
 }
 .tasks {
   display: grid;
@@ -28,7 +28,7 @@
   height: 100%;
   padding: 16px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 4px 14px rgb(23 36 43 / 0.07);
   text-align: left;
 }
@@ -45,11 +45,11 @@
 }
 .tasks small {
   margin: 2px 0 6px;
-  color: #4a5f69;
+  color: var(--faint);
   font-size: 14px;
 }
 .tasks .about {
-  color: #33464f;
+  color: var(--ink);
   font-size: 15px;
   line-height: 1.45;
 }
@@ -59,13 +59,13 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #eaf1fc;
-  color: #1259c3;
+  background: var(--tint);
+  color: var(--accent);
   font-weight: 600;
 }
 .tasks .number.done {
-  background: #0f6e4f;
-  color: #fff;
+  background: var(--go);
+  color: var(--on-action);
 }
 .broken {
   display: flex;
@@ -74,7 +74,7 @@
   margin-top: 18px;
 }
 .broken .plain {
-  background: #fff;
+  background: var(--surface);
 }
 
 .study-bar {
@@ -83,8 +83,8 @@
   gap: 24px;
   align-items: center;
   padding: 14px 56px 14px 20px;
-  border-bottom: 1px solid var(--line, #c9d3d8);
-  background: #fff;
+  border-bottom: 1px solid var(--edge);
+  background: var(--surface);
 }
 .study-bar > div:first-child {
   flex: 1;
@@ -141,24 +141,24 @@
   border-radius: 50%;
 }
 .goals .yes .mark {
-  border-color: #0f6e4f;
-  background: #0f6e4f;
-  color: #fff;
+  border-color: var(--go);
+  background: var(--go);
+  color: var(--on-action);
 }
 .goals .no .mark {
-  border-color: #b3261e;
-  background: #b3261e;
-  color: #fff;
+  border-color: var(--warn);
+  background: var(--warn);
+  color: var(--surface);
 }
 .passed {
-  color: #0f6e4f;
+  color: var(--go);
 }
 .missed {
-  color: #b3261e;
+  color: var(--warn);
 }
 .hint {
   margin: 4px 0 10px;
-  color: #33464f;
+  color: var(--ink);
   font-size: 14px;
   line-height: 1.45;
 }

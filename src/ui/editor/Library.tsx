@@ -68,6 +68,10 @@ export const Library = ({ inlinePanel }: { inlinePanel: boolean }) => {
   const isLeft = usePrefs((s) => s.librarySide === 'left');
   const [chosen, setElectric] = useState(false);
   const electric = chosen || domain === 'electric';
+  const selection = useEditor((s) => s.selection);
+  // При смене выделения на телефоне показываем свойства выбранного элемента.
+  const [tab, setTab] = useState<{ selection: typeof selection; properties: boolean }>();
+  const properties = tab?.selection === selection ? tab.properties : selection.length > 0;
   const [query, setQuery] = useState('');
   const [closed, setClosed] = useState<ReadonlySet<string>>(new Set());
 
@@ -143,7 +147,22 @@ export const Library = ({ inlinePanel }: { inlinePanel: boolean }) => {
   };
 
   return (
-    <aside className="library" aria-label={t('library')}>
+    <aside className="library" aria-label={t('library')} data-properties={properties}>
+      {inlinePanel && (
+        <div className="library-tabs">
+          <button
+            type="button"
+            id="library-parts-tab"
+            aria-pressed={!properties}
+            onClick={() => setTab({ selection, properties: false })}
+          >
+            {t('libraryParts')}
+          </button>
+          <button type="button" aria-pressed={properties} onClick={() => setTab({ selection, properties: true })}>
+            {t('properties')}
+          </button>
+        </div>
+      )}
       <div className="library-top">
         {domain !== 'electric' && (
           // biome-ignore lint/a11y/useSemanticElements: two buttons that switch the list

@@ -1,10 +1,10 @@
 /* guide and list of parts */
 .page {
   min-height: 100%;
-  background: #eef2f4;
+  background: var(--paper);
 }
 .page.white {
-  background: #fff;
+  background: var(--surface);
 }
 .page .top {
   position: sticky;
@@ -17,7 +17,7 @@
   padding: 36px clamp(16px, 4vw, 40px) 56px;
 }
 .page h1 {
-  font-size: 34px;
+  font-size: 32px;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
@@ -46,17 +46,18 @@
 .guide nav button {
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   text-align: left;
   font-weight: 600;
 }
 .guide nav button:hover {
-  background: #dfe7ea;
+  background: var(--quiet);
 }
 .guide nav button[aria-current],
 .guide nav button[aria-current]:hover {
-  background: var(--ink);
-  color: #fff;
+  background: var(--tint);
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
 }
 .steps {
   display: grid;
@@ -68,7 +69,7 @@
   display: block;
   width: 100%;
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
 }
 .page .steps h2 {
   margin: 14px 0 0;
@@ -111,7 +112,7 @@
 }
 .page .keys {
   margin-top: 14px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
 }
 .page .keys th {

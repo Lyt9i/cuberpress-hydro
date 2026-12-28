@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Notice } from './common/Notice.tsx';
 import { Editor } from './editor/Editor.tsx';
 import { AllParts } from './help/AllParts.tsx';
@@ -15,6 +15,12 @@ import { Windows } from './windows/Windows.tsx';
 export const App = () => {
   const screen = useEditor((s) => s.screen);
   const lang = usePrefs((s) => s.lang);
+  const dark = usePrefs((s) => s.darkTheme);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#121716' : '#f3f6f5');
+  }, [dark]);
 
   useEffect(() => {
     document.documentElement.lang = lang;

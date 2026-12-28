@@ -1,3 +1,6 @@
+.library-tabs {
+  display: none;
+}
 @media (max-width: 1700px) {
   .run {
     width: 214px;
@@ -195,10 +198,33 @@
   .groups {
     padding: 0 12px 12px;
   }
-  .panel {
-    max-height: 50%;
-    padding: 10px 12px;
+  .library .panel {
+    --panel-flex: 1;
+    flex: var(--panel-flex);
+    max-height: none;
+    padding: 12px;
   }
+  .library-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--edge);
+  }
+  .library-tabs button {
+    flex: 1;
+    min-height: 36px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .library-tabs button[aria-pressed="true"] {
+    background: var(--tint);
+    color: var(--accent);
+    box-shadow: inset 0 -2px var(--accent);
+  }
+  .library .edge.y,
+  .library[data-properties="false"] .panel,
+  .library[data-properties="true"] :is(.library-top, .groups) {
+    display: none;
+  }
+
   .bottom {
     padding: 6px 12px;
   }
@@ -241,12 +267,6 @@
   }
   .dialog-body {
     padding: 16px;
-  }
-  .start h1 {
-    font-size: 30px;
-  }
-  .start .link {
-    padding: 0 6px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

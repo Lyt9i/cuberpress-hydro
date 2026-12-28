@@ -22,6 +22,7 @@ import {
   useEditor,
 } from './editor.ts';
 import { insertFile, openFiles, saveCopy, saveFile } from './files.ts';
+import { setPrefs, usePrefs } from './prefs.ts';
 import { isRunning, runStep, toggleDiagram, togglePause, toggleRun } from './run.ts';
 import { flipStyle, turnSelection } from './texts.ts';
 
@@ -46,6 +47,16 @@ export const chooseInsert = (): void =>
   chooseFile('.pstn,.json,application/pdf,.pdf', (files) => void insertFile(files));
 export const chooseCircuit = (): void =>
   chooseFile('.pstn,.json,application/pdf,.pdf', (files) => void openFiles(files));
+
+export const focusPartSearch = (): void => {
+  if (!useEditor.getState().editing || isRunning()) return;
+  if (!usePrefs.getState().library) setPrefs({ library: true });
+  // В мобильном режиме поиск находится на вкладке элементов.
+  requestAnimationFrame(() => {
+    document.getElementById('library-parts-tab')?.click();
+    requestAnimationFrame(() => document.getElementById('find-part')?.focus());
+  });
+};
 
 const TOOLS: Readonly<Record<string, Tool>> = { v: 'select', l: 'tube', w: 'wire', t: 'text', q: 'rect', o: 'ellipse' };
 const ARROWS: Readonly<Record<string, readonly [number, number]>> = {
@@ -95,7 +106,7 @@ export const onKey = (e: KeyboardEvent): void => {
       case 'p':
         return run(() => setDialog('pdf'));
       case 'f':
-        return run(() => document.querySelector<HTMLInputElement>('#find-part')?.focus());
+        return run(focusPartSearch);
       case '+':
       case '=':
         return run(() => zoomBy(1.25));

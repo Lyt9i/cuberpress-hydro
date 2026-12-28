@@ -25,7 +25,7 @@ import {
   useEditor,
 } from '../state/editor.ts';
 import { saveCopy, saveFile, savePng, saveSvg } from '../state/files.ts';
-import { COPY_SUFFIX, chooseCircuit, chooseInsert } from '../state/hotkeys.ts';
+import { COPY_SUFFIX, chooseCircuit, chooseInsert, focusPartSearch } from '../state/hotkeys.ts';
 import { type Prefs, setPrefs, usePrefs } from '../state/prefs.ts';
 import { toggleDiagram, useRun } from '../state/run.ts';
 import { DOMAIN_NAMES, useLang, useT } from '../state/text.ts';
@@ -43,7 +43,14 @@ const useMenus = (): readonly { readonly key: MessageKey; readonly items: readon
     (
       key: keyof Pick<
         Prefs,
-        'library' | 'grid' | 'portNumbers' | 'partNames' | 'pathNumbers' | 'contactTables' | 'buttonsPanel'
+        | 'darkTheme'
+        | 'library'
+        | 'grid'
+        | 'portNumbers'
+        | 'partNames'
+        | 'pathNumbers'
+        | 'contactTables'
+        | 'buttonsPanel'
       >,
     ): (() => void) =>
     () =>
@@ -92,7 +99,7 @@ const useMenus = (): readonly { readonly key: MessageKey; readonly items: readon
         {
           key: 'findPart',
           hotkey: 'Ctrl+F',
-          run: () => document.querySelector<HTMLInputElement>('#find-part')?.focus(),
+          run: focusPartSearch,
           off,
         },
       ],
@@ -105,6 +112,7 @@ const useMenus = (): readonly { readonly key: MessageKey; readonly items: readon
         { key: 'zoomIn', hotkey: 'Ctrl +', run: () => zoomBy(1.25), line: true },
         { key: 'zoomOut', hotkey: 'Ctrl −', run: () => zoomBy(0.8) },
         { key: 'fitSheet', hotkey: 'Ctrl+0', run: requestFit },
+        { key: 'darkTheme', run: flip('darkTheme'), checked: prefs.darkTheme },
         { key: 'library', run: flip('library'), checked: prefs.library, off, line: true },
         {
           key: prefs.librarySide === 'left' ? 'libraryToRight' : 'libraryToLeft',
@@ -215,11 +223,23 @@ export const Header = () => {
       </div>
       {/* biome-ignore lint/a11y/useSemanticElements: two buttons that switch the mode */}
       <div className="modes" role="group" aria-label={t('mode')}>
-        <button type="button" aria-pressed={editing} disabled={running} onClick={() => setEditing(true)}>
+        <button
+          type="button"
+          aria-label={t('editor')}
+          aria-pressed={editing}
+          disabled={running}
+          onClick={() => setEditing(true)}
+        >
           <Icon name="pen" size={18} />
           <span>{t('editor')}</span>
         </button>
-        <button type="button" aria-pressed={!editing} disabled={running} onClick={() => setEditing(false)}>
+        <button
+          type="button"
+          aria-label={t('viewer')}
+          aria-pressed={!editing}
+          disabled={running}
+          onClick={() => setEditing(false)}
+        >
           <Icon name="eye" size={18} />
           <span>{t('viewer')}</span>
         </button>

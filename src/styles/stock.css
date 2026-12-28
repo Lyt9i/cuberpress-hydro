@@ -5,17 +5,17 @@
   justify-content: center;
   width: 100%;
   gap: 5px 8px;
-  padding: 9px 5px;
+  padding: 8px;
   background: var(--tint);
   color: var(--accent);
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
-  margin: 9px 0;
+  margin: 8px 0;
   overflow-wrap: anywhere;
 }
 .stock-open:hover {
-  background: #d6e9ff;
+  background: var(--quiet);
 }
 .stock-open small {
   width: 100%;
@@ -23,18 +23,6 @@
 dialog:has(.stock-head, .stock-form, .stock-import) {
   width: 1100px;
   border-radius: 12px;
-}
-dialog:has(.stock-head, .stock-form, .stock-import) .dialog-top {
-  background: var(--navy);
-  color: white;
-  margin: -22px -26px 4px;
-  padding: 14px 26px;
-  border-left: 5px solid var(--orange);
-}
-dialog:has(.stock-head, .stock-form, .stock-import) .close {
-  background: #ffffff1a;
-  width: 34px;
-  height: 34px;
 }
 .stock-head,
 .stock-filters,
@@ -66,18 +54,11 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
 }
 :is(.stock-head, .stock-detail, .stock-form, .stock-kit, .bom-tools, .stock-import) :is(.main, .plain) {
   min-height: 38px;
-  border-radius: 7px;
-  padding: 7px 13px;
+  border-radius: 8px;
+  padding: 8px 12px;
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 500;
   justify-content: center;
-}
-.stock-head .main {
-  background: var(--orange);
-  color: var(--navy);
-}
-.stock-head .main:hover {
-  background: #ffa365;
 }
 .stock-upload,
 .stock-photo .plain {
@@ -98,12 +79,12 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
   outline: 2px solid var(--accent);
 }
 :is(.stock-filters, .stock-fields, .stock-kit) :is(input:not([type="checkbox"]), select) {
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
-  border: 1px solid #b6c6d6;
+  border: 1px solid var(--field);
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: 8px;
   min-height: 38px;
   font-size: 14px;
   max-width: 100%;
@@ -154,10 +135,10 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
   overflow-wrap: anywhere;
 }
 .stock-row:hover {
-  background: #f4f8fc;
+  background: var(--raised);
 }
 .stock-row[aria-pressed="true"] {
-  box-shadow: inset 4px 0 var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
   background: var(--tint);
 }
 .stock-row b {
@@ -170,15 +151,15 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
 }
 .stock-row > span:last-child {
   font-variant-numeric: tabular-nums;
-  font-weight: 550;
+  font-weight: 500;
 }
 .stock-picture {
   display: grid;
   place-items: center;
   aspect-ratio: 1.55;
   border-radius: 5px;
-  background: white;
-  color: #7a94b0;
+  background: var(--surface);
+  color: var(--faint);
   overflow: hidden;
 }
 .stock-picture img,
@@ -197,8 +178,8 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
   display: grid;
   place-items: center;
   flex: none;
-  background-color: #f1f6fc;
-  background-image: radial-gradient(#bacddd 0.8px, transparent 1px);
+  background-color: var(--raised);
+  background-image: radial-gradient(var(--grid-dot) 0.8px, transparent 1px);
   background-size: 12px 12px;
   padding: 8px;
 }
@@ -213,7 +194,7 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
   font-size: 12px;
   padding: 3px 8px;
   border-radius: 4px;
-  background: var(--navy);
+  background: var(--blueprint);
   color: white;
 }
 .stock-caption {
@@ -251,7 +232,7 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
 }
 .stock-actions {
   flex: none;
-  background: white;
+  background: var(--surface);
   margin-top: auto;
   padding: 10px 12px;
   border-top: 1px solid var(--edge);
@@ -269,7 +250,7 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
 }
 .stock-photo .stock-picture {
   width: 100%;
-  background: #f1f6fc;
+  background: var(--raised);
   aspect-ratio: 1.25;
 }
 .stock-photo > svg {
@@ -284,7 +265,7 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
   display: grid;
   gap: 4px;
   font-size: 13px;
-  font-weight: 550;
+  font-weight: 500;
 }
 .stock-fields label :is(input, select) {
   font-weight: 400;
@@ -345,10 +326,10 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
 .stock-error,
 .stock-form [role="alert"],
 .bom-warn {
-  color: #934007;
-  background: #fff2df;
+  color: var(--warn);
+  background: var(--warning-bg);
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
 }
 .bom-tools .switch button {
@@ -362,7 +343,8 @@ dialog:has(.stock-head, .stock-form, .stock-import) .close {
 .bom-tools label {
   font-size: 14px;
 }
-.bom-grid td:nth-last-child(-n + 3) {
+.bom-grid :is(th, td):nth-child(n + 5) {
+  text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

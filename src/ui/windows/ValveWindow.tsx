@@ -296,7 +296,7 @@ const Editor = ({ part, start }: { readonly part: PlacedPart; readonly start: Va
             <svg
               viewBox={`${built.box.x0 - 8} ${built.box.y0 - 9} ${width + 16} ${height + 18}`}
               fill="none"
-              stroke="#17242B"
+              stroke="currentColor"
               strokeWidth="1"
               strokeLinejoin="round"
               strokeLinecap="round"
@@ -305,7 +305,7 @@ const Editor = ({ part, start }: { readonly part: PlacedPart; readonly start: Va
             >
               <path d={built.shape.d} />
               <path d={built.shape.dashed} strokeDasharray="3 2" />
-              <path d={built.shape.solid} fill="#17242B" />
+              <path d={built.shape.solid} fill="currentColor" />
               {flows.map((f) => (
                 <path key={f.d} d={f.d} className="flow" strokeWidth="2" />
               ))}

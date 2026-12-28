@@ -4,9 +4,10 @@ dialog {
   max-width: calc(100vw - 24px);
   max-height: calc(100dvh - 24px);
   padding: 0;
-  border: 0;
   border-radius: 16px;
-  color: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--edge);
 }
 dialog.wide {
   width: 1040px;
@@ -18,7 +19,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 22px 26px 24px;
+  padding: 20px;
 }
 .dialog-top {
   display: flex;
@@ -27,7 +28,7 @@ dialog::backdrop {
   gap: 16px;
 }
 .dialog-top h2 {
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -37,7 +38,7 @@ dialog::backdrop {
   flex: none;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--quiet);
 }
 dialog h3 {
@@ -96,7 +97,7 @@ dialog h3 {
 .keys th,
 .keys td {
   padding: 9px 0;
-  border-bottom: 1px solid #e3e9eb;
+  border-bottom: 1px solid var(--edge);
   text-align: left;
   vertical-align: top;
 }
@@ -121,7 +122,7 @@ dialog h3 {
   gap: 2px 4px;
   padding: 6px 6px 6px 10px;
   border: 1.5px solid var(--edge);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .stamp-cell input {
   width: 100%;
@@ -154,7 +155,7 @@ dialog h3 {
   flex: none;
   width: 44px;
   border: 1.5px dashed var(--field);
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--accent);
   font-weight: 700;
 }
@@ -172,7 +173,7 @@ dialog h3 {
   place-items: center;
   padding: 18px;
   border-radius: 12px;
-  background: #dce5e6;
+  background: var(--canvas);
 }
 .pdf-page svg {
   width: 100%;
@@ -210,15 +211,15 @@ dialog h3 {
   height: 280px;
   padding: 10px;
   border-radius: 12px;
-  background: #f1f6f7;
+  background: var(--raised);
 }
 .valve-view svg {
   width: 100%;
   height: 100%;
 }
 .tag circle {
-  fill: #fff;
-  stroke: #9fb0b8;
+  fill: var(--surface);
+  stroke: var(--field);
   stroke-width: 0.5px;
 }
 .tag text {
@@ -231,7 +232,7 @@ dialog h3 {
   stroke: var(--accent);
 }
 .tag.on text {
-  fill: #fff;
+  fill: var(--on-action);
 }
 .pictures {
   display: grid;
@@ -254,7 +255,7 @@ dialog h3 {
   place-items: center;
   width: 50px;
   height: 44px;
-  border: 1.5px solid #d5dde0;
+  border: 1.5px solid var(--edge);
   border-radius: 8px;
 }
 .pictures [aria-pressed="true"] {
@@ -310,7 +311,7 @@ dialog h3 {
   padding: 12px 20px;
   border-radius: 12px;
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
 }
 .controls {
   /* the outer gaps of the table lie outside, so its fields end where the window ends */
@@ -378,7 +379,7 @@ dialog h3 {
   gap: 8px;
   padding: 14px 18px;
   border-radius: 12px;
-  background: #f1f6f7;
+  background: var(--raised);
 }
 .cylinder-view svg {
   display: block;

@@ -84,6 +84,7 @@ test('Карточка, перечень, локальное хранение, C
   const c = await saveCircuit(page);
   expect(c.parts.find((p: { name: string }) => p.name === 'Ц1').article).toBe('Ц-0123');
   await page.locator('.top .logo').click();
+  await expect(page.locator('.saved .picture').first()).toBeVisible();
   await page.reload();
   await page.locator('.saved .picture').first().click();
   await page.locator('.open-bom').click();
@@ -205,6 +206,7 @@ test('Узкий экран, привязка без цены и сохране�
   await page.getByText('Сохранить состав', { exact: true }).click();
   await expect(kit).toContainText('4');
   await page.locator('.top .logo').click();
+  await expect(page.locator('.saved .picture').first()).toBeVisible();
   await page.reload();
   await page.locator('.saved .picture').first().click();
   await page.locator('.open-bom').click();
@@ -241,4 +243,42 @@ test('Рамка, реквизиты, добавление листов и ре�
   const c = await saveCircuit(page);
   expect(c.moreSheets).toHaveLength(1);
   expect(c.stamp.rows[0].cells[0].value).toBe('АБВГ.001');
+});
+
+test('Поиск и переключение темы на главной и в редакторе', async ({ page }) => {
+  await page.getByRole('button', { name: 'Тёмная тема' }).click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const search = page.getByLabel('Поиск по схемам');
+  await search.fill('НАСОС');
+  const cards = page.locator('.hydro-templates button');
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toHaveText('Насосная станция');
+  await search.clear();
+  await expect(cards).toHaveCount(3);
+  await cards.first().click();
+  await expect(page.locator('.sheet .paper').first()).toHaveCSS('fill', 'rgb(255, 255, 255)');
+  await page.getByRole('button', { name: 'Вид', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Тёмная тема' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.locator('.top .logo').click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('Мобильная навигация, библиотека и свойства', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Меню', exact: true }).click();
+  await page.getByRole('button', { name: 'Каталог комплектующих' }).click();
+  await expect(page.locator('.stock-head')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.locator('.hydro-templates button').first().click();
+  await page.locator('.library-tabs button').last().click();
+  await expect(page.locator('.panel')).toBeVisible();
+  await page.keyboard.press('Control+f');
+  await expect(page.locator('#find-part')).toBeFocused();
+  await page.locator('.library-toggle').click();
+  await expect(page.locator('.library')).toBeHidden();
+  await page.locator('.library-toggle').click();
+  await expect(page.locator('.library')).toBeVisible();
 });

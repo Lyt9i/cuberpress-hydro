@@ -36,8 +36,8 @@
   background: var(--quiet);
 }
 .tools button[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
+  background: var(--tint);
+  color: var(--accent);
 }
 .tools.wide button {
   flex-direction: row;
@@ -63,8 +63,8 @@
   width: 288px;
   height: 54px;
   border-radius: 10px;
-  background: var(--go);
-  color: #fff;
+  background: var(--action);
+  color: var(--on-action);
   font-size: 18px;
   font-weight: 700;
 }
@@ -89,5 +89,25 @@
 @container sheet (max-width: 860px) {
   .bottom .gear span {
     display: none;
+  }
+}
+
+.library-toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  .toolbar .library-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+  }
+  .library-toggle[aria-pressed="true"] {
+    background: var(--tint);
+    color: var(--accent);
   }
 }

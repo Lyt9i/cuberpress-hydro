@@ -12,14 +12,14 @@ export const PartSymbol = memo(({ part }: { readonly part: PartDef }) => {
     <svg
       viewBox={`${(box.x0 + box.x1 - vw) / 2} ${(box.y0 + box.y1 - vh) / 2} ${vw} ${vh}`}
       fill="none"
-      stroke="#17242B"
+      stroke="currentColor"
       strokeWidth={1.4 / k}
       strokeLinejoin="round"
       aria-hidden="true"
     >
       <path d={shape.d} />
       {shape.dashed && <path d={shape.dashed} strokeDasharray={`${4 / k} ${3 / k}`} />}
-      {shape.solid && <path d={shape.solid} fill="#17242B" />}
+      {shape.solid && <path d={shape.solid} fill="currentColor" />}
     </svg>
   );
 });

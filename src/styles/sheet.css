@@ -4,7 +4,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: #dce5e6;
+  background: var(--canvas);
 }
 .sheet {
   display: block;
@@ -22,11 +22,11 @@
   filter: drop-shadow(0 0.6px 1.4px rgb(23 36 43 / 0.25));
 }
 .dots {
-  color: #b7c4ca;
+  color: #bbc9c3;
   pointer-events: none;
 }
 #grid circle {
-  fill: #b7c4ca;
+  fill: #bbc9c3;
 }
 .port {
   fill: #fff;
@@ -39,7 +39,7 @@
 }
 /* a part that a list points to: a wide soft line under its own lines */
 .lit path {
-  stroke: #7fb0f5;
+  stroke: #7fd4af;
   /* symbols are drawn in units of 2.5 / 6 mm */
   stroke-width: 6px;
   animation: lit 0.4s ease-in-out 4 alternate;
@@ -161,7 +161,7 @@
   overflow-y: auto;
   padding: 6px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 12px 36px rgb(23 36 43 / 0.28);
 }
 .popup h3 {
@@ -183,7 +183,7 @@
 }
 .popup button:hover,
 .popup button:focus-visible {
-  background: #e9f0f8;
+  background: var(--tint);
   outline: 0;
 }
 .outside {
@@ -192,7 +192,7 @@
   top: 12px;
   padding: 6px 12px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   color: var(--warn);
   font-weight: 600;
   font-size: 14px;
@@ -202,8 +202,8 @@
   align-items: center;
   gap: 10px;
   padding: 10px 20px;
-  background: #fdf0e9;
-  color: #8a2f08;
+  background: var(--warning-bg);
+  color: var(--warn);
   font-weight: 500;
 }
 .bottom {
@@ -228,7 +228,7 @@
   padding: 0 12px;
   border: 1.5px solid var(--field);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   font-weight: 600;
 }
 .bottom .field {
@@ -256,7 +256,7 @@
 .tab > button:first-child {
   height: 37px;
   padding: 0 12px;
-  border-radius: 7px;
+  border-radius: 8px;
   white-space: nowrap;
 }
 .tab > button:first-child:hover,

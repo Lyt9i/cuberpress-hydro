@@ -14,6 +14,7 @@ import {
 } from '../state/editor.ts';
 import { addPicture } from '../state/files.ts';
 import { chooseFile } from '../state/hotkeys.ts';
+import { setPrefs, usePrefs } from '../state/prefs.ts';
 import { toggleRun, useRun } from '../state/run.ts';
 import { useT } from '../state/text.ts';
 import { turnSelection } from '../state/texts.ts';
@@ -30,6 +31,7 @@ const TOOLS: readonly (readonly [Tool, IconName, MessageKey, string])[] = [
 
 export const Toolbar = () => {
   const t = useT();
+  const library = usePrefs((s) => s.library);
   const tool = useEditor((s) => s.tool);
   const editing = useEditor((s) => s.editing);
   const some = useEditor((s) => s.selection.length > 0);
@@ -79,6 +81,17 @@ export const Toolbar = () => {
         </div>
       )}
       {editing && !running && <Favourites />}
+      {editing && !running && (
+        <button
+          type="button"
+          className="library-toggle"
+          aria-pressed={library}
+          onClick={() => setPrefs({ library: !library })}
+        >
+          <Icon name="library" />
+          {t('library')}
+        </button>
+      )}
       {!running && (
         <button
           type="button"

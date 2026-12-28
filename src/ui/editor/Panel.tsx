@@ -217,7 +217,10 @@ export const Panel = ({ dedicated = false }: { dedicated?: boolean }) => {
           onReset={() => setPrefs({ panelPct: undefined })}
         />
       )}
-      <div className="panel" style={!dedicated && pct ? { flex: `0 0 ${pct}%`, maxHeight: 'none' } : undefined}>
+      <div
+        className="panel"
+        style={!dedicated && pct ? { flex: `var(--panel-flex, 0 0 ${pct}%)`, maxHeight: 'none' } : undefined}
+      >
         {circuit.parts.length > 0 && (
           <div className="chooser">
             {t('selected')}

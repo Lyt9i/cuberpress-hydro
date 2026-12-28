@@ -1,0 +1,78 @@
+/* Палитра инженерного портала Cuberpress. Цвета рабочих чертежей задаются отдельно. */
+:root {
+  color-scheme: light;
+  --paper: #f3f6f5;
+  --surface: #fff;
+  --raised: #f7f9f8;
+  --ink: #172723;
+  --faint: #53655f;
+  --edge: #dce4e0;
+  --field: #899b95;
+  --accent: #086747;
+  --tint: #e1f2e9;
+  --action: #096746;
+  --on-action: white;
+  --focus: #0a805b;
+  --blueprint: #0c3933;
+  --warn: #a42e22;
+  --warning-bg: #fff0eb;
+  --go: var(--action);
+  --quiet: #edf2ef;
+  --canvas: #e4ebe8;
+  --grid-dot: #c9d8d1;
+  --gutter: clamp(20px, 2.4vw, 36px);
+  --mono: Consolas, "Liberation Mono", monospace;
+  --ui: "Segoe UI", Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121716;
+  --surface: #1b2220;
+  --raised: #222b28;
+  --ink: #edf3f0;
+  --faint: #b0c1ba;
+  --edge: #35433e;
+  --field: #728a80;
+  --accent: #81dfb2;
+  --tint: #213f34;
+  --action: #81dfb2;
+  --on-action: #102b20;
+  --focus: #90ecc2;
+  --warn: #ffb4a7;
+  --warning-bg: #432720;
+  --quiet: #28332f;
+  --canvas: #101614;
+  --grid-dot: #3b4b45;
+}
+
+/* На бумаге и в технических иллюстрациях сохраняем исходный контраст. */
+.sheet,
+.writer,
+.steps li > svg,
+.cylinder-view svg,
+.diagram-body svg {
+  color-scheme: light;
+  --ink: #172723;
+  --accent: #086747;
+  --field: #899b95;
+  --edge: #dce4e0;
+  --quiet: #edf2ef;
+  --warn: #a42e22;
+  --go: #096746;
+  --tint: #e1f2e9;
+  --surface: #fff;
+  color: var(--ink);
+}
+.diagram-body svg,
+.cylinder-view svg {
+  background: var(--surface);
+}
+
+.sheet,
+.pdf-page svg,
+.project-view svg,
+.diagram-body svg,
+.circuit-preview {
+  font-family: "Onest Variable", Onest, system-ui, sans-serif;
+  font-variant-numeric: normal;
+}

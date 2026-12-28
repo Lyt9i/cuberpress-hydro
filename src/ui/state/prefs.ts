@@ -50,6 +50,7 @@ export const DIAGRAM_MOST = 75;
 
 const schema = z.object({
   lang: z.enum(LANGS),
+  darkTheme: z.boolean().default(false),
   connect: z.enum(['both', 'hold', 'click']).default('both'),
   snap: z.boolean().default(true),
   grid: z.boolean().default(true),

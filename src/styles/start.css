@@ -4,11 +4,11 @@
   gap: 10px;
   min-height: 44px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 600;
 }
 .link:hover {
-  background: #e3eaed;
+  background: var(--quiet);
 }
 .mine {
   display: flex;
@@ -25,16 +25,16 @@
 .saved {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 18px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 12px;
 }
 .saved li {
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 8px;
-  border-radius: 14px;
-  background: #fff;
+  border-radius: 12px;
+  background: var(--surface);
   box-shadow: 0 0 0 1px var(--edge);
 }
 .saved .picture {
@@ -71,7 +71,7 @@
 }
 .saved .row button:hover {
   background: var(--quiet);
-  color: #b3261e;
+  color: var(--warn);
 }
 .saved time {
   padding: 0 6px 4px;
@@ -84,7 +84,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  background: #f1f6f7;
+  background: var(--paper);
 }
 .project main {
   display: grid;
@@ -140,7 +140,7 @@
   place-items: center;
   padding: 24px;
   border-radius: 16px;
-  background: #dce5e6;
+  background: var(--canvas);
 }
 .project-view svg {
   width: 100%;

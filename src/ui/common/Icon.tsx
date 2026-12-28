@@ -1,4 +1,9 @@
 const ICONS = {
+  home: 'M3 10 11 3l8 7v9h-6v-6H9v6H3z',
+  sun: 'M15 11a4 4 0 1 1-8 0 4 4 0 1 1 8 0M11 1v2m0 16v2M1 11h2m16 0h2M4 4l1.5 1.5m11 11L18 18M4 18l1.5-1.5m11-11L18 4',
+  moon: 'M19 13A8.5 8.5 0 0 1 9 3a8.5 8.5 0 1 0 10 10Z',
+  menu: 'M3 5h16M3 11h16M3 17h16',
+  search: 'M15 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0m-1.5 4.5L19 19',
   add: 'M11 3v16M3 11h16',
   save: 'M4 3h12l3 3v13H3V3zM7 3v6h8V3M7 19v-6h8v6',
   list: 'M3 4h16v14H3zM3 9h16M3 13h16M8 4v14',
@@ -43,7 +48,7 @@ export type IconName = keyof typeof ICONS;
 
 export const Icon = ({
   name,
-  size = 22,
+  size = 18,
   solid = false,
 }: {
   readonly name: IconName;
@@ -56,7 +61,7 @@ export const Icon = ({
     viewBox="0 0 22 22"
     fill={solid ? 'currentColor' : 'none'}
     stroke="currentColor"
-    strokeWidth="1.9"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"

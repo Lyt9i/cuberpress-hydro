@@ -13,9 +13,9 @@
 .print-controls select {
   min-height: 36px;
   border-radius: 6px;
-  border: 1px solid #afbdc9;
+  border: 1px solid var(--field);
   padding: 5px 10px;
-  background: white;
+  background: var(--surface);
   font-size: 14px;
 }
 .bottom .spec-tab {
@@ -61,7 +61,7 @@
   justify-content: center;
   overflow: auto;
   min-height: 325px;
-  background: #e4ebf2;
+  background: var(--canvas);
   flex: 1;
   max-height: 62dvh;
   border-radius: 8px;

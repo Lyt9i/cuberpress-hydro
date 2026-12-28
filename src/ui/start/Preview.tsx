@@ -50,12 +50,13 @@ export const Preview = ({
   const h = Math.max(least * 0.63, box.y1 - box.y0 + 8);
   return (
     <svg
+      className="circuit-preview"
       viewBox={`${(box.x0 + box.x1 - w) / 2} ${(box.y0 + box.y1 - h) / 2} ${w} ${h}`}
       strokeLinejoin="round"
       strokeLinecap="round"
       aria-hidden="true"
     >
-      <Items items={items} />
+      <Items items={items} ink="currentColor" />
     </svg>
   );
 };

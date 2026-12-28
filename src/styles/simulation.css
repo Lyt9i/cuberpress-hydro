@@ -64,14 +64,15 @@
   padding: 5px 10px;
   border-radius: 8px;
   background: var(--ink);
-  color: #fff;
+  color: var(--surface);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   pointer-events: none;
 }
 .run.on {
-  background: #b3261e;
+  background: var(--warn);
+  color: var(--surface);
 }
 .run-tools {
   gap: 6px 20px;
@@ -91,7 +92,7 @@
   font-size: 14px;
 }
 .run-tools .switch [aria-pressed="true"] {
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
 }
 .clock b {
@@ -110,10 +111,10 @@
 .problems {
   padding: 14px 16px;
   border-radius: 12px;
-  background: #fdf0e9;
+  background: var(--warning-bg);
 }
 .problems h2 {
-  color: #8a2f08;
+  color: var(--warn);
 }
 .problems li {
   font-size: 14px;
@@ -128,10 +129,10 @@
   text-decoration: underline;
 }
 .problems.events {
-  background: #eef4fb;
+  background: var(--tint);
 }
 .problems.events h2 {
-  color: #17242b;
+  color: var(--ink);
 }
 .problems li + li {
   margin-top: 6px;
@@ -166,7 +167,7 @@
   flex-direction: column;
   flex: none;
   border-top: 1px solid var(--edge);
-  background: #fff;
+  background: var(--surface);
 }
 .diagram-top {
   display: flex;
@@ -226,7 +227,7 @@
   padding: 12px 16px;
   border: 1px solid var(--edge);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 8px 28px rgb(23 36 43 / 0.18);
   position-anchor: auto;
   position-area: top span-right;
@@ -256,7 +257,7 @@
   gap: 14px;
   padding: 10px 20px;
   border-top: 1px solid var(--edge);
-  background: #fff;
+  background: var(--surface);
 }
 .buttons .switch {
   flex: none;
@@ -294,7 +295,7 @@
 .buttons-list button[aria-pressed="true"] {
   border-color: var(--go);
   background: var(--go);
-  color: #fff;
+  color: var(--on-action);
 }
 .buttons-list button[aria-pressed="true"] kbd {
   color: inherit;
